@@ -68,6 +68,16 @@ function parseCsv(text) {
   });
 }
 
+export async function loadContentData() {
+  try {
+    const response = await fetch(SITE_CONFIG.contentJsonUrl, { cache: "no-store" });
+    if (!response.ok) return null;
+    return response.json();
+  } catch {
+    return null;
+  }
+}
+
 export async function loadPricesData() {
   const response = await fetch(SITE_CONFIG.pricesJsonUrl, { cache: "no-store" });
   if (!response.ok) {

@@ -4,9 +4,9 @@ export const SITE_CONFIG = {
   masterName: "Олеся Гладких",
   city: "Челябинск",
   sinceYear: 2019,
-  address: "г. Челябинск, Свердловский проспект, 50",
-  addressNote: "Студия «Beauty Club», ориентир — Дворец пионеров и ул. Карла Маркса",
-  hours: "Ежедневно до 20:00, по предварительной записи",
+  address: "г. Челябинск, Свердловский проспект, 50 (вход с обратной стороны двора)",
+  addressNote: "Единый вход со студией «Ежевика» · Код домофона: 5",
+  hours: "С 12:00 до 20:00 (выходной: среда), по предварительной записи",
   phoneDisplay: "+7 (951) 124-99-69",
   phoneHref: "tel:+79511249969",
   vkGroupId: 180294103,
@@ -25,6 +25,7 @@ export const SITE_CONFIG = {
   // Вставьте опубликованную CSV-ссылку Google Таблицы для обновления цен и наличия с телефона (0 ₽/мес).
   // Пустая строка = загрузка из локального ./public/data/catalog.json
   googleSheetCsvUrl: "",
+  contentJsonUrl: "./public/data/content.json",
   pricesJsonUrl: "./public/data/prices.json",
   catalogJsonUrl: "./public/data/catalog.json"
 };

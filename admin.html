@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Редактор сайта · О.Глэм-студия</title>
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <link rel="stylesheet" href="./src/styles/base.css" />
+    <style>
+      body {
+        background: var(--color-ground);
+        color: var(--color-ink);
+        font-family: var(--font-body);
+        padding-bottom: 96px;
+      }
+      .adm-header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: oklch(14% 0.015 350 / 0.94);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--color-rule);
+        padding: 12px 16px;
+      }
+      .adm-header-inner {
+        max-width: 920px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .adm-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .adm-brand img {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .adm-brand-title {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        line-height: 1.1;
+      }
+      .adm-brand-sub {
+        font-size: 0.78rem;
+        color: var(--color-ink-muted);
+      }
+      .adm-wrap {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 18px 16px;
+      }
+      .adm-notice {
+        background: var(--color-surface);
+        border: 1px solid var(--color-rule-strong);
+        border-radius: var(--radius-md);
+        padding: 14px 16px;
+        margin-bottom: 18px;
+        font-size: 0.92rem;
+        line-height: 1.48;
+      }
+      .adm-notice strong {
+        color: var(--color-accent);
+      }
+      .adm-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        padding-bottom: 12px;
+        margin-bottom: 18px;
+        border-bottom: 1px solid var(--color-rule);
+      }
+      @media (min-width: 640px) {
+        .adm-tabs {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+      .adm-tab {
+        min-height: 44px;
+        padding: 0 12px;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--color-rule);
+        background: var(--color-surface);
+        color: var(--color-ink-muted);
+        text-align: center;
+        font-size: 0.88rem;
+        cursor: pointer;
+      }
+      .adm-tab.is-active {
+        background: var(--color-accent);
+        color: var(--color-accent-ink);
+        border-color: var(--color-accent);
+        font-weight: 500;
+      }
+      .adm-card {
+        background: var(--color-surface);
+        border: 1px solid var(--color-rule);
+        border-radius: var(--radius-md);
+        padding: 16px;
+        margin-bottom: 14px;
+      }
+      .adm-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .adm-card-title {
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        margin: 0;
+      }
+      .adm-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+      @media (min-width: 680px) {
+        .adm-grid-2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .adm-field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .adm-field label {
+        font-size: 0.82rem;
+        color: var(--color-ink-muted);
+      }
+      .adm-input,
+      .adm-textarea,
+      .adm-select {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--color-rule-strong);
+        background: var(--color-ground);
+        color: var(--color-ink);
+        font: inherit;
+        font-size: 0.95rem;
+      }
+      .adm-textarea {
+        min-height: 76px;
+        resize: vertical;
+      }
+      .adm-photo-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .adm-thumb {
+        width: 92px;
+        height: 92px;
+        border-radius: var(--radius-sm);
+        object-fit: cover;
+        border: 1px solid var(--color-rule-strong);
+        background: var(--color-ground);
+        flex-shrink: 0;
+      }
+      .adm-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--color-rule-strong);
+        background: var(--color-ground);
+        color: var(--color-ink);
+        font-size: 0.9rem;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .adm-btn-primary {
+        background: var(--color-accent);
+        color: var(--color-accent-ink);
+        border-color: var(--color-accent);
+        font-weight: 500;
+      }
+      .adm-btn-danger {
+        border-color: oklch(58% 0.16 20 / 0.6);
+        color: oklch(78% 0.12 20);
+      }
+      .adm-file-label {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: var(--radius-pill);
+        border: 1px solid var(--color-accent);
+        color: var(--color-accent);
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .adm-file-label input {
+        display: none;
+      }
+      .adm-dock {
+        position: fixed;
+        inset-inline: 0;
+        bottom: 0;
+        z-index: 40;
+        background: var(--color-surface);
+        border-top: 1px solid var(--color-rule-strong);
+        padding: 12px 16px;
+      }
+      .adm-dock-inner {
+        max-width: 920px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .adm-status {
+        font-size: 0.88rem;
+        color: var(--color-ink-muted);
+      }
+      .adm-status.is-ok {
+        color: oklch(78% 0.13 155);
+      }
+      .adm-status.is-err {
+        color: oklch(76% 0.15 22);
+      }
+      details.adm-auth {
+        margin-bottom: 16px;
+      }
+      details.adm-auth summary {
+        cursor: pointer;
+        font-size: 0.9rem;
+        color: var(--color-accent);
+        padding: 8px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="adm-header">
+      <div class="adm-header-inner">
+        <div class="adm-brand">
+          <img src="./public/images/brand-emblem.jpg" alt="" />
+          <div>
+            <div class="adm-brand-title">Кабинет О.Глэм</div>
+            <div class="adm-brand-sub">Редактирование фото, цен и текстов с телефона</div>
+          </div>
+        </div>
+        <a class="adm-btn" href="./index.html">Открыть сайт</a>
+      </div>
+    </header>
+
+    <main class="adm-wrap">
+      <div class="adm-notice" id="adm-mode-notice">
+        <strong>Как это работает (0 ₽/мес):</strong> вы меняете любые фото, цены, наличие украшений, адрес или график прямо с телефона и нажимаете «Опубликовать на сайт». Через 30–60 секунд обновлённый сайт уже виден клиентам.
+      </div>
+
+      <details class="adm-auth" id="adm-auth-box">
+        <summary>Настройка личного ключа публикации (вводится 1 раз на телефоне)</summary>
+        <div class="adm-card" style="margin-top: 8px;">
+          <div class="adm-grid adm-grid-2">
+            <div class="adm-field">
+              <label for="gh-token">Личный ключ доступа (хранится только в вашем телефоне)</label>
+              <input id="gh-token" class="adm-input" type="password" placeholder="Вставьте ключ доступа" autocomplete="off" />
+            </div>
+            <div class="adm-field">
+              <label for="gh-repo">Репозиторий сайта</label>
+              <input id="gh-repo" class="adm-input" type="text" value="Quryr/oglam_studio" />
+            </div>
+          </div>
+          <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="adm-btn adm-btn-primary" id="btn-save-auth">Сохранить ключ на телефоне</button>
+            <button type="button" class="adm-btn" id="btn-clear-auth">Сбросить ключ</button>
+          </div>
+        </div>
+      </details>
+
+      <div class="adm-tabs" role="tablist">
+        <button type="button" class="adm-tab is-active" data-adm-tab="studio">Студия и фото</button>
+        <button type="button" class="adm-tab" data-adm-tab="catalog">Украшения</button>
+        <button type="button" class="adm-tab" data-adm-tab="piercing">Проколы и прайс</button>
+        <button type="button" class="adm-tab" data-adm-tab="tattoo">Тату</button>
+      </div>
+
+      <div id="adm-root">Загрузка данных сайта...</div>
+    </main>
+
+    <div class="adm-dock">
+      <div class="adm-dock-inner">
+        <div class="adm-status" id="adm-status">Изменения пока не внесены</div>
+        <button type="button" class="adm-btn adm-btn-primary" id="btn-publish">Опубликовать на сайт</button>
+      </div>
+    </div>
+
+    <script type="module" src="./src/admin.js"></script>
+  </body>
+</html>

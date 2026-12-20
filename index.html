@@ -95,11 +95,11 @@
             <div class="hero-facts hero-stagger" style="--stagger-i: 3;">
               <div>
                 <span class="hero-fact-label">Адрес студии</span>
-                <span class="hero-fact-value">Свердловский пр., 50</span>
+                <span class="hero-fact-value" id="hero-address-short">Свердловский пр., 50</span>
               </div>
               <div>
                 <span class="hero-fact-label">Опыт и рейтинг ВК</span>
-                <span class="hero-fact-value tabular">С 2019 года, 4,9 (12 отзывов)</span>
+                <span class="hero-fact-value tabular" id="hero-rating-text">С 2019 года, 4,9 (12 отзывов)</span>
               </div>
             </div>
           </div>
@@ -175,8 +175,8 @@
             </p>
           </div>
 
-          <div class="price-note-bar">
-            Цены указаны за работу мастера без учёта украшения. Базовый имплантационный титан F-136 стоит от 700&nbsp;₽. Консультация перед проколом бесплатна.
+          <div class="price-note-bar" id="price-note-bar">
+            Цены указаны за работу мастера без учёта украшения. Базовый имплантационный титан F-136 стоит от 700&nbsp;₽. Место и украшение подбираются индивидуально по анатомическим особенностям перед процедурой — не все проколы подходят по анатомии. Консультация перед проколом бесплатна.
           </div>
 
           <div id="price-list-root"></div>
@@ -185,13 +185,14 @@
             <figure class="master-figure">
               <img
                 class="master-photo"
+                id="master-photo-img"
                 src="./public/images/master-olesya.jpg"
                 alt="Мастер пирсинга и тату Олеся Гладких в О.Глэм-студии"
                 width="960"
                 height="1200"
                 loading="lazy"
               />
-              <figcaption class="master-caption">
+              <figcaption class="master-caption" id="master-photo-caption">
                 Олеся Гладких, мастер О.Глэм-студии в Челябинске с 2019 года.
               </figcaption>
             </figure>
@@ -269,7 +270,7 @@
           <div class="tattoo-head-grid">
             <div>
               <h2 id="tattoo-heading" class="section-title">Камерные татуировки для девушек</h2>
-              <p class="section-desc" style="margin-top: 12px;">
+              <p class="section-desc" id="tattoo-desc" style="margin-top: 12px;">
                 Второе направление студии: нежная флористика, акварельные акценты и тонкая графика. Тату делаю преимущественно для девушек, в спокойной обстановке по индивидуальному эскизу.
               </p>
             </div>
@@ -277,11 +278,11 @@
               <div class="tattoo-facts">
                 <div>
                   <span class="tattoo-fact-label">Татуировка</span>
-                  <span class="tattoo-fact-val tabular">от 5 000&nbsp;₽</span>
+                  <span class="tattoo-fact-val tabular" id="tattoo-price-main">от 5 000&nbsp;₽</span>
                 </div>
                 <div>
                   <span class="tattoo-fact-label">Эскиз</span>
-                  <span class="tattoo-fact-val tabular">от 500&nbsp;₽</span>
+                  <span class="tattoo-fact-val tabular" id="tattoo-price-sketch">от 500&nbsp;₽</span>
                 </div>
                 <div>
                   <span class="tattoo-fact-label">Консультация</span>
@@ -296,7 +297,7 @@
             </div>
           </div>
 
-          <div class="tattoo-gallery">
+          <div class="tattoo-gallery" id="tattoo-gallery-root">
             <figure class="tattoo-figure">
               <img
                 class="tattoo-img"
@@ -399,16 +400,19 @@
       <div class="container">
         <div class="footer-grid">
           <div class="footer-address-block">
-            <h2 class="section-title" style="font-size: clamp(1.75rem, 3vw, 2.5rem);">
+            <h2 class="section-title" id="footer-studio-heading" style="font-size: clamp(1.75rem, 3vw, 2.5rem);">
               Жду вас в О.Глэм-студии
             </h2>
-            <p class="section-desc">
-              г. Челябинск, Свердловский проспект, 50 (студия «Beauty Club», рядом Дворец пионеров и ул. Карла Маркса).
+            <p class="section-desc" id="footer-address-line">
+              г. Челябинск, Свердловский проспект, 50 (вход с обратной стороны двора)
             </p>
-            <p class="section-desc">
-              Ежедневно до 20:00 по предварительной записи.
+            <p class="section-desc" id="footer-entrance-line">
+              Единый вход со студией «Ежевика» · Код домофона: 5
             </p>
-            <a class="footer-phone tabular" href="tel:+79511249969">+7 (951) 124-99-69</a>
+            <p class="section-desc" id="footer-hours-line">
+              Время работы: с 12:00 до 20:00 (по предварительной записи) · Выходной: среда
+            </p>
+            <a class="footer-phone tabular" id="footer-phone-link" href="tel:+79511249969">+7 (951) 124-99-69</a>
             <div class="footer-routes">
               <a
                 class="btn btn-outline"

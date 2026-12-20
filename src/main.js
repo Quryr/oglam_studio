@@ -1,5 +1,6 @@
 import { SITE_CONFIG } from "./config/site.js";
-import { loadPricesData, loadCatalogData } from "./services/catalogLoader.js";
+import { loadContentData, loadPricesData, loadCatalogData } from "./services/catalogLoader.js";
+import { escapeHtml } from "./utils/format.js";
 import { renderEarMap } from "./components/earMap.js";
 import { renderLookbook, renderLookbookSheet } from "./components/lookbook.js";
 import { renderCatalog, renderProductSheet } from "./components/catalog.js";
@@ -410,12 +411,113 @@ function wireStaticControls() {
   });
 }
 
+function applySiteContent(content, prices) {
+  if (prices && prices.priceNote) {
+    const pNote = document.getElementById("price-note-bar");
+    if (pNote) pNote.textContent = prices.priceNote;
+  }
+  if (!content) return;
+
+  if (content.hero) {
+    const hTitle = document.getElementById("hero-heading");
+    const hLede = document.querySelector(".hero-lede");
+    const hAddr = document.getElementById("hero-address-short");
+    const hRate = document.getElementById("hero-rating-text");
+    if (hTitle && content.hero.title) hTitle.textContent = content.hero.title;
+    if (hLede && content.hero.lede) hLede.textContent = content.hero.lede;
+    if (hAddr && content.hero.addressShort) hAddr.textContent = content.hero.addressShort;
+    if (hRate && content.hero.ratingText) hRate.textContent = content.hero.ratingText;
+
+    if (Array.isArray(content.hero.slides) && content.hero.slides.length) {
+      content.hero.slides.forEach((s) => {
+        if (s.key && HERO_SLIDES[s.key]) {
+          HERO_SLIDES[s.key] = {
+            src: s.src || HERO_SLIDES[s.key].src,
+            alt: s.alt || HERO_SLIDES[s.key].alt,
+            caption: s.caption || HERO_SLIDES[s.key].caption,
+            price: s.price || HERO_SLIDES[s.key].price
+          };
+        }
+      });
+      const first = HERO_SLIDES.helix;
+      const imgEl = document.getElementById("hero-main-photo");
+      const capEl = document.getElementById("hero-caption-text");
+      const priceEl = document.getElementById("hero-caption-price");
+      if (imgEl && first) imgEl.src = first.src;
+      if (capEl && first) capEl.textContent = first.caption;
+      if (priceEl && first) priceEl.textContent = first.price;
+    }
+  }
+
+  if (content.master) {
+    const mImg = document.getElementById("master-photo-img");
+    const mCap = document.getElementById("master-photo-caption");
+    if (mImg && content.master.photo) {
+      mImg.src = content.master.photo;
+      if (content.master.alt) mImg.alt = content.master.alt;
+    }
+    if (mCap && content.master.caption) mCap.textContent = content.master.caption;
+  }
+
+  if (content.contacts) {
+    const fHead = document.getElementById("footer-studio-heading");
+    const fAddr = document.getElementById("footer-address-line");
+    const fEntr = document.getElementById("footer-entrance-line");
+    const fHours = document.getElementById("footer-hours-line");
+    const fPhone = document.getElementById("footer-phone-link");
+    if (fHead && content.contacts.studioHeading) fHead.textContent = content.contacts.studioHeading;
+    if (fAddr && content.contacts.address) fAddr.textContent = content.contacts.address;
+    if (fEntr && content.contacts.entrance) fEntr.textContent = content.contacts.entrance;
+    if (fHours && content.contacts.hours) fHours.textContent = content.contacts.hours;
+    if (fPhone && content.contacts.phoneDisplay) {
+      fPhone.textContent = content.contacts.phoneDisplay;
+      if (content.contacts.phoneHref) fPhone.href = content.contacts.phoneHref;
+    }
+  }
+
+  if (content.tattoo) {
+    const tHead = document.getElementById("tattoo-heading");
+    const tDesc = document.getElementById("tattoo-desc");
+    const tPrice = document.getElementById("tattoo-price-main");
+    const tSketch = document.getElementById("tattoo-price-sketch");
+    const tGal = document.getElementById("tattoo-gallery-root");
+    if (tHead && content.tattoo.heading) tHead.textContent = content.tattoo.heading;
+    if (tDesc && content.tattoo.description) tDesc.textContent = content.tattoo.description;
+    if (tPrice && content.tattoo.priceTattoo) tPrice.textContent = content.tattoo.priceTattoo;
+    if (tSketch && content.tattoo.priceSketch) tSketch.textContent = content.tattoo.priceSketch;
+    if (tGal && Array.isArray(content.tattoo.works) && content.tattoo.works.length) {
+      tGal.innerHTML = content.tattoo.works
+        .map(
+          (w) => `
+            <figure class="tattoo-figure">
+              <img
+                class="tattoo-img"
+                src="${escapeHtml(w.image)}"
+                alt="${escapeHtml(w.caption || "Женская татуировка в О.Глэм-студии")}"
+                width="1080"
+                height="1080"
+                loading="lazy"
+              />
+              <figcaption class="tattoo-cap">${escapeHtml(w.caption || "")}</figcaption>
+            </figure>
+          `
+        )
+        .join("");
+    }
+  }
+}
+
 async function init() {
   wireStaticControls();
   try {
-    const [prices, catalog] = await Promise.all([loadPricesData(), loadCatalogData()]);
+    const [content, prices, catalog] = await Promise.all([
+      loadContentData(),
+      loadPricesData(),
+      loadCatalogData()
+    ]);
     state.prices = prices;
     state.catalog = catalog;
+    applySiteContent(content, prices);
     renderAll();
   } catch (err) {
     if (els.earMapRoot) {
