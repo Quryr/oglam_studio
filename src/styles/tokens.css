@@ -1,0 +1,180 @@
+/* Hallmark · v2.0.0 · theme: custom · idea: "Интерактивный ювелирный стол пирсинга и титана Олеси Гладких" · vibe: "тёмный сливовый кабинет и шёлковая витрина титана" · posture: committed · axes: dark/roman-serif/warm · paper: oklch(14% 0.016 350) · accent: oklch(74% 0.115 8) · faces: Forum, Onest · hero: асимметричная сцена с реальным макро прокола и переходом в карту уха · nav: однострочная шапка с wordmark, тремя разделами и кнопкой записи · footer: 2ГИС-футер с адресом, маршрутами и офертой · job: book */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V5 · weakest: R, два цветовых регистра требуют жёсткой границы — светлый регистр закреплён только за витриной титана и женским тату под реальные светлые фото */
+
+@font-face {
+  font-family: "Forum";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../public/fonts/forum-cyrillic-400.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Forum";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../public/fonts/forum-cyrillic-ext-400.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F, U+20BD;
+}
+@font-face {
+  font-family: "Forum";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../public/fonts/forum-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../public/fonts/onest-cyrillic-400.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../public/fonts/onest-cyrillic-ext-400.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F, U+20BD;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../public/fonts/onest-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../../public/fonts/onest-cyrillic-500.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../../public/fonts/onest-cyrillic-ext-500.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F, U+20BD;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../../public/fonts/onest-latin-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Dark Atelier Register (Obsidian Plum + Rose Quartz) */
+  --color-ground: oklch(14% 0.016 350);
+  --color-surface: oklch(18.5% 0.018 350);
+  --color-surface-2: oklch(23.5% 0.020 350);
+  --color-surface-header: oklch(14% 0.016 350 / 0.94);
+  --color-ink: oklch(94.5% 0.010 55);
+  --color-ink-muted: oklch(75% 0.016 350);
+  --color-rule: oklch(29% 0.020 350);
+  --color-rule-strong: oklch(40% 0.024 350);
+  --color-accent: oklch(74% 0.115 8);
+  --color-accent-hover: oklch(79% 0.12 8);
+  --color-accent-soft: oklch(25% 0.042 8);
+  --color-accent-ink: oklch(14% 0.016 350);
+  --color-focus: oklch(78% 0.14 8);
+
+  /* Light Silk Showcase Register (Alabaster Silk + Rose Garnet) */
+  --color-paper: oklch(96.2% 0.009 68);
+  --color-paper-2: oklch(92.4% 0.012 65);
+  --color-paper-3: oklch(88.5% 0.014 62);
+  --color-paper-ink: oklch(18% 0.018 350);
+  --color-paper-muted: oklch(43% 0.022 350);
+  --color-paper-rule: oklch(84% 0.014 60);
+  --color-paper-accent: oklch(43% 0.135 8);
+  --color-paper-accent-hover: oklch(37% 0.14 8);
+  --color-paper-accent-soft: oklch(91% 0.032 10);
+  --color-paper-accent-ink: oklch(97% 0.008 60);
+  --color-focus-paper: oklch(43% 0.14 8);
+
+  /* Semantic Status Tokens */
+  --color-ok: oklch(72% 0.11 156);
+  --color-ok-paper: oklch(38% 0.10 156);
+  --color-warn: oklch(78% 0.11 72);
+  --color-warn-paper: oklch(46% 0.11 68);
+
+  /* Metallic titanium & crystal tokens for live ear try-on overlays */
+  --color-titanium: oklch(88% 0.010 260);
+  --color-titanium-edge: oklch(42% 0.015 350);
+  --color-crystal: oklch(98% 0.006 80);
+  --color-canvas-scrim: oklch(12% 0.016 350 / 0.78);
+  --shadow-jewel: 0 2px 6px oklch(8% 0.018 350 / 0.65);
+
+  /* Image outlines & overlays */
+  --color-img-outline-dark: oklch(1 0 0 / 0.1);
+  --color-img-outline-light: oklch(0 0 0 / 0.1);
+  --color-backdrop: oklch(10% 0.012 350 / 0.72);
+  --shadow-elevated: 0 12px 32px oklch(8% 0.016 350 / 0.42);
+  --shadow-sheet: 0 -10px 36px oklch(8% 0.016 350 / 0.36);
+  --shadow-hairline: 0 0 0 1px oklch(30% 0.02 350 / 0.55);
+
+  /* Typography */
+  --font-display: "Forum", Georgia, serif;
+  --font-body: "Onest", ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(2.5rem, 5.2vw, 4.75rem);
+  --text-section: clamp(2rem, 3.6vw, 3.25rem);
+  --text-title: clamp(1.25rem, 1.8vw, 1.5rem);
+  --text-body: 1rem;
+  --text-ui: 0.9375rem;
+  --text-meta: 0.875rem;
+
+  /* Spacing scale */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 136px;
+
+  /* Radii (concentric) */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-sheet: 24px;
+  --radius-pill: 999px;
+
+  /* Layout & Z-layers */
+  --container-max: 1360px;
+  --gutter: clamp(16px, 3vw, 40px);
+  --banner-height: 72px;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-floating-bar: 350;
+  --z-modal: 400;
+  --z-toast: 500;
+
+  /* Motion (better-motion: transform & opacity only, zero bounce) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --dur-press: 150ms;
+  --dur-micro: 140ms;
+  --dur-short: 220ms;
+  --dur-sheet-in: 360ms;
+  --dur-sheet-out: 180ms;
+}

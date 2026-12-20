@@ -1,0 +1,113 @@
+{
+  "catalogMeta": {
+    "totalVkItems": 487,
+    "vkMarketUrl": "https://vk.ru/market-180294103",
+    "materialsNote": "Имплантационный титан ASTM F-136, кобальт-хром и ниобий. Никакой «медицинской стали» с никелем."
+  },
+  "items": [
+    {
+      "id": "cat-cluster-cz",
+      "name": "Накрутка-кластер с фианитами",
+      "category": "Кластеры",
+      "zones": ["helix", "conch"],
+      "material": "Титан ASTM F-136, фианиты CZ",
+      "specs": "Дуга 15 мм, внутренняя резьба 1.2 мм",
+      "price": 3200,
+      "status": "in_stock",
+      "image": "./public/images/jewelry-cluster-cz.jpg",
+      "isRealPhoto": false,
+      "description": "Изогнутая дуга из пяти прозрачных кристаллов повторяет изгиб хряща. Можно ставить сразу на первичный прокол хеликс или конч на лабрет с внутренней резьбой."
+    },
+    {
+      "id": "cat-moissanite",
+      "name": "Накрутка «Муассанит»",
+      "category": "Накрутки",
+      "zones": ["helix", "tragus", "lobe", "forward-helix", "conch"],
+      "material": "Титан ASTM F-136, кристалл Moissanite",
+      "specs": "Крапановая оправа, резьба 1.2 мм",
+      "price": 900,
+      "status": "in_stock",
+      "image": "./public/images/jewelry-moissanite.jpg",
+      "isRealPhoto": false,
+      "description": "Чистый огранённый муассанит в аккуратной титановой оправе. Не мутнеет со временем и подходит практически для любого прокола уха и крыла носа."
+    },
+    {
+      "id": "cat-clicker-ring",
+      "name": "Кольцо-кликер с фианитами",
+      "category": "Кольца",
+      "zones": ["daith", "conch", "helix", "lobe"],
+      "material": "Титан ASTM F-136, фианиты CZ",
+      "specs": "Диаметр 10 мм, толщина 1.2 мм",
+      "price": 4300,
+      "status": "in_stock",
+      "image": "./public/images/jewelry-clicker-ring.jpg",
+      "isRealPhoto": true,
+      "description": "Живая позиция из витрины О.Глэм: титановый кликер с центральным маркизом и лучами кристаллов. Удобный щелчковый замок для дейса, зажившего конча или септума."
+    },
+    {
+      "id": "cat-labret-base",
+      "name": "Лабрет из титана (основа)",
+      "category": "Основы",
+      "zones": ["helix", "tragus", "conch", "lobe", "forward-helix"],
+      "material": "Титан ASTM F-136",
+      "specs": "Внутренняя резьба, длина под анатомию",
+      "price": 700,
+      "status": "in_stock",
+      "image": "./public/images/jewelry-labret-base.jpg",
+      "isRealPhoto": false,
+      "description": "Базовая основа для первичного прокола и даунсайза. Гладкая полировка и внутренняя резьба не травмируют канал при установке и замене."
+    },
+    {
+      "id": "cat-crescent-pendant",
+      "name": "Подвеска «Месяц» из титана",
+      "category": "Подвески",
+      "zones": ["lobe", "helix", "rook", "conch"],
+      "material": "Титан ASTM F-136",
+      "specs": "Надевается на лабрет или кольцо 1.2 мм",
+      "price": 800,
+      "status": "in_stock",
+      "image": "./public/images/jewelry-crescent-pendant.jpg",
+      "isRealPhoto": false,
+      "description": "Фирменный силуэт полумесяца из полированного титана. Добавляет движение в уже заживший прокол мочки, руука или хеликса."
+    },
+    {
+      "id": "cat-industrial-shine",
+      "name": "Индастриал-штанга «Блеск»",
+      "category": "Штанги",
+      "zones": ["industrial"],
+      "material": "Титан ASTM F-136, кристаллы",
+      "specs": "Толщина 1.6 мм (14G), подбор длины",
+      "price": 1500,
+      "status": "in_stock",
+      "image": "./public/images/jewelry-industrial-bar.jpg",
+      "isRealPhoto": false,
+      "description": "Прямая титановая штанга с центральной дорожкой кристаллов для индастриала. Длину штанги мастер подбирает точно по вашему зачатку уха."
+    },
+    {
+      "id": "cat-navel-quartz",
+      "name": "Банан в пупок «Сердце» кварц",
+      "category": "Пупок",
+      "zones": ["navel"],
+      "material": "Титан ASTM F-136, розовый кварц, фианиты",
+      "specs": "1.6 × 10 мм, деликатная посадка",
+      "price": 3700,
+      "status": "last_one",
+      "image": "./public/images/jewelry-navel-quartz.jpg",
+      "isRealPhoto": false,
+      "description": "Украшение для пупка из имплантационного титана с нежным розовым кварцем в обрамлении фианитов. В наличии 1 экземпляр, бронь при записи."
+    },
+    {
+      "id": "cat-microbanana-rook",
+      "name": "Микробанан титан с опалами",
+      "category": "Бананы",
+      "zones": ["rook", "daith"],
+      "material": "Титан ASTM F-136, синтетический опал",
+      "specs": "Толщина 1.2 мм, внутренняя резьба",
+      "price": 1900,
+      "status": "in_stock",
+      "image": "./public/images/jewelry-microbanana-rook.jpg",
+      "isRealPhoto": true,
+      "description": "Изогнутый микробанан для прокола руук и брови. Гладкая посадка и перелив синтетического опала, безопасного для свежего прокола."
+    }
+  ]
+}
