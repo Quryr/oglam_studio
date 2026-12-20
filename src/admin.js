@@ -1,6 +1,7 @@
 import { escapeHtml } from "./utils/format.js";
 
 const AUTH_STORAGE_KEY = "oglam_admin_auth_v1";
+const ROOT_PREFIX = /\/admin(\/|$)/.test(window.location.pathname) ? ".." : ".";
 
 const state = {
   tab: "studio",
@@ -104,7 +105,9 @@ function getPreviewSrc(path) {
   const clean = String(path || "").replace(/^\.\//, "");
   const queued = state.pendingImages.get(clean);
   if (queued) return `data:image/jpeg;base64,${queued}`;
-  return path || "./public/images/brand-emblem.jpg";
+  if (!clean) return `${ROOT_PREFIX}/public/images/brand-emblem.jpg`;
+  if (/^https?:\/\//i.test(clean)) return clean;
+  return `${ROOT_PREFIX}/${clean}`;
 }
 
 function renderStudioTab() {
@@ -653,9 +656,9 @@ async function init() {
 
   try {
     const [contentResp, pricesResp, catalogResp] = await Promise.all([
-      fetch("./public/data/content.json", { cache: "no-store" }),
-      fetch("./public/data/prices.json", { cache: "no-store" }),
-      fetch("./public/data/catalog.json", { cache: "no-store" })
+      fetch(`${ROOT_PREFIX}/public/data/content.json`, { cache: "no-store" }),
+      fetch(`${ROOT_PREFIX}/public/data/prices.json`, { cache: "no-store" }),
+      fetch(`${ROOT_PREFIX}/public/data/catalog.json`, { cache: "no-store" })
     ]);
     state.content = await contentResp.json();
     state.prices = await pricesResp.json();
