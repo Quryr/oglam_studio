@@ -51,20 +51,32 @@
     "priceSketch": "от 500 ₽",
     "works": [
       {
-        "image": "./public/images/tattoo-arm-roses.jpg",
-        "caption": "Полумесяц и цветы, акварельная графика"
+        "image": "./public/images/tattoo-shoulder-flowers.jpg",
+        "caption": "Лотос и ветвь цветов на плече и лопатке"
       },
       {
-        "image": "./public/images/tattoo-back-moon.jpg",
-        "caption": "Ловец снов на лопатке, графика"
+        "image": "./public/images/tattoo-dragon.jpg",
+        "caption": "Красный дракон, тонкая графика"
       },
       {
-        "image": "./public/images/tattoo-ankle-roses.jpg",
-        "caption": "Сова с розами, ч/б графика"
+        "image": "./public/images/tattoo-dreamcatcher.jpg",
+        "caption": "Ловец снов на предплечье, акварель и графика"
       },
       {
-        "image": "./public/images/tattoo-butterflies.jpg",
-        "caption": "Акварельные бабочки на предплечье"
+        "image": "./public/images/tattoo-fish.jpg",
+        "caption": "Рыбки и звёзды, тонкая графика"
+      },
+      {
+        "image": "./public/images/tattoo-hand-flower.jpg",
+        "caption": "Изящный цветок на кисти и пальце"
+      },
+      {
+        "image": "./public/images/tattoo-whale.jpg",
+        "caption": "Кит с крыльями и надпись «Amor fati»"
+      },
+      {
+        "image": "./public/images/tattoo-clover.jpg",
+        "caption": "Четырёхлистный клевер на запястье"
       }
     ]
   }
