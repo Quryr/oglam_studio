@@ -10,67 +10,267 @@ function pluralSlides(count) {
   return `${count}\u00A0слайдов`;
 }
 
-export function renderArticles({ container, items, onOpenArticle }) {
+export function renderArticles({
+  container,
+  items,
+  activeArticleId,
+  onSelectArticle,
+  onZoomSlide
+}) {
   if (!container) return;
-  const list = Array.isArray(items) ? items.filter((a) => Array.isArray(a.slides) && a.slides.length > 0) : [];
+  const list = Array.isArray(items)
+    ? items.filter((a) => Array.isArray(a.slides) && a.slides.length > 0)
+    : [];
   if (!list.length) {
     container.innerHTML = "";
     return;
   }
 
+  const active = list.find((a) => a.id === activeArticleId) || list[0];
+  const slides = active.slides;
+  const total = slides.length;
+
   container.innerHTML = `
-    <div class="articles-grid">
-      ${list
-        .map((article) => {
-          const cover = article.slides[0];
-          const countLabel = pluralSlides(article.slides.length);
-          return `
+    <div class="articles-reader">
+      <div class="articles-tabs" role="tablist" aria-label="Темы раздела Полезное">
+        ${list
+          .map((topic, idx) => {
+            const isSelected = topic.id === active.id;
+            return `
+              <button
+                type="button"
+                role="tab"
+                class="article-tab${isSelected ? " is-active" : ""}"
+                aria-selected="${isSelected ? "true" : "false"}"
+                data-article-tab="${escapeHtml(topic.id)}"
+              >
+                <span class="article-tab-num tabular">0${idx + 1}</span>
+                <span class="article-tab-title">${escapeHtml(topic.title)}</span>
+                <span class="article-tab-count tabular">${topic.slides.length}</span>
+              </button>
+            `;
+          })
+          .join("")}
+      </div>
+
+      <div class="articles-meta-bar">
+        <div class="articles-meta-copy">
+          <h3 class="articles-topic-title">${escapeHtml(active.title)}</h3>
+          ${active.subtitle ? `<p class="articles-topic-sub">${escapeHtml(active.subtitle)}</p>` : ""}
+        </div>
+
+        <div class="articles-controls">
+          <span class="articles-counter tabular" id="articles-counter">1 / ${total}</span>
+          <button
+            type="button"
+            class="articles-arrow"
+            data-rail-prev
+            aria-label="Предыдущий слайд"
+            disabled
+          >
+            ${icon("chevronLeft", 20)}
+          </button>
+          <button
+            type="button"
+            class="articles-arrow"
+            data-rail-next
+            aria-label="Следующий слайд"
+            ${total <= 1 ? "disabled" : ""}
+          >
+            ${icon("chevronRight", 20)}
+          </button>
+        </div>
+      </div>
+
+      <div class="articles-rail" id="articles-rail" tabindex="0" aria-label="Слайды темы: ${escapeHtml(active.title)}">
+        ${slides
+          .map(
+            (src, idx) => `
             <button
               type="button"
-              class="article-card"
-              data-article-id="${escapeHtml(article.id)}"
-              aria-label="Открыть памятку: ${escapeHtml(article.title)} (${countLabel})"
+              class="articles-slide-card"
+              data-zoom-idx="${idx}"
+              aria-label="${escapeHtml(active.title)} — открыть слайд ${idx + 1} из ${total} крупнее"
             >
-              <span class="article-cover-wrap">
-                <img
-                  class="article-cover-img"
-                  src="${escapeHtml(cover)}"
-                  alt="${escapeHtml(article.title)}"
-                  width="640"
-                  height="853"
-                  loading="lazy"
-                />
-              </span>
-              <span class="article-card-body">
-                <span class="article-card-title">${escapeHtml(article.title)}</span>
-                ${article.subtitle ? `<span class="article-card-sub">${escapeHtml(article.subtitle)}</span>` : ""}
-                <span class="article-card-foot">
-                  <span class="article-card-count tabular">
-                    ${icon("layers", 13)}
-                    <span>${countLabel}</span>
-                  </span>
-                  <span class="article-card-cta">
-                    <span>Листать</span>
-                    ${icon("chevronRight", 15)}
-                  </span>
-                </span>
-              </span>
+              <img
+                class="articles-slide-img"
+                src="${escapeHtml(src)}"
+                alt="${escapeHtml(active.title)} — слайд ${idx + 1} из ${total}"
+                loading="${idx <= 3 ? "eager" : "lazy"}"
+                draggable="false"
+              />
             </button>
-          `;
-        })
-        .join("")}
+          `
+          )
+          .join("")}
+      </div>
+
+      <div class="articles-progress-row">
+        <div class="articles-progress-bars" role="group" aria-label="Навигация по слайдам">
+          ${slides
+            .map(
+              (_, idx) => `
+              <button
+                type="button"
+                class="articles-progress-seg${idx === 0 ? " is-active" : ""}"
+                data-rail-goto="${idx}"
+                aria-label="Перейти к слайду ${idx + 1}"
+              ></button>
+            `
+            )
+            .join("")}
+        </div>
+        <span class="articles-rail-hint">${pluralSlides(total)} · листайте вбок или нажмите на слайд</span>
+      </div>
     </div>
   `;
 
-  container.querySelectorAll("[data-article-id]").forEach((btn) => {
+  // Topic switcher tabs
+  container.querySelectorAll("[data-article-tab]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const found = list.find((a) => a.id === btn.dataset.articleId);
-      if (found) onOpenArticle(found, btn);
+      if (btn.dataset.articleTab !== active.id) {
+        onSelectArticle(btn.dataset.articleTab);
+      }
     });
   });
+
+  const rail = container.querySelector("#articles-rail");
+  const counterEl = container.querySelector("#articles-counter");
+  const prevBtn = container.querySelector("[data-rail-prev]");
+  const nextBtn = container.querySelector("[data-rail-next]");
+  const segs = Array.from(container.querySelectorAll("[data-rail-goto]"));
+  const cards = Array.from(container.querySelectorAll(".articles-slide-card"));
+
+  let currentIdx = 0;
+
+  function syncRailUi(idx) {
+    currentIdx = Math.max(0, Math.min(total - 1, idx));
+    if (counterEl) counterEl.textContent = `${currentIdx + 1} / ${total}`;
+    if (prevBtn) prevBtn.disabled = rail ? rail.scrollLeft <= 6 : currentIdx <= 0;
+    if (nextBtn) {
+      const atEnd = rail
+        ? rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8
+        : currentIdx >= total - 1;
+      nextBtn.disabled = atEnd;
+    }
+    segs.forEach((seg, i) => {
+      seg.classList.toggle("is-active", i === currentIdx);
+    });
+  }
+
+  function scrollToSlide(idx) {
+    const targetIdx = Math.max(0, Math.min(total - 1, idx));
+    const card = cards[targetIdx];
+    if (rail && card) {
+      rail.scrollTo({
+        left: Math.max(0, card.offsetLeft - rail.offsetLeft),
+        behavior: "smooth"
+      });
+    }
+    syncRailUi(targetIdx);
+  }
+
+  function stepByArrow(dir) {
+    if (!rail) return;
+    const isDesktop = window.innerWidth >= 720;
+    if (isDesktop) {
+      const stepPx = Math.max(320, Math.round(rail.clientWidth * 0.65));
+      rail.scrollBy({ left: dir * stepPx, behavior: "smooth" });
+    } else {
+      scrollToSlide(currentIdx + dir);
+    }
+  }
+
+  if (prevBtn) prevBtn.addEventListener("click", () => stepByArrow(-1));
+  if (nextBtn) nextBtn.addEventListener("click", () => stepByArrow(1));
+
+  segs.forEach((seg) => {
+    seg.addEventListener("click", () => {
+      scrollToSlide(Number(seg.dataset.railGoto || 0));
+    });
+  });
+
+  // Sync active index on scroll
+  if (rail) {
+    let timer = null;
+    rail.addEventListener(
+      "scroll",
+      () => {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          const railLeft = rail.scrollLeft;
+          let bestIdx = 0;
+          let bestDist = Infinity;
+          cards.forEach((c, i) => {
+            const dist = Math.abs((c.offsetLeft - rail.offsetLeft) - railLeft);
+            if (dist < bestDist) {
+              bestDist = dist;
+              bestIdx = i;
+            }
+          });
+          if (rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 10) {
+            bestIdx = total - 1;
+          }
+          syncRailUi(bestIdx);
+        }, 55);
+      },
+      { passive: true }
+    );
+
+    // Smooth mouse click-and-drag scrolling on desktop
+    let isDown = false;
+    let dragged = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+
+    rail.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      isDown = true;
+      dragged = false;
+      startX = e.clientX;
+      startScrollLeft = rail.scrollLeft;
+      rail.classList.add("is-dragging");
+    });
+
+    rail.addEventListener("pointermove", (e) => {
+      if (!isDown) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) dragged = true;
+      if (dragged) {
+        rail.scrollLeft = startScrollLeft - dx;
+      }
+    });
+
+    const stopDrag = () => {
+      if (!isDown) return;
+      isDown = false;
+      rail.classList.remove("is-dragging");
+      if (dragged) {
+        window.setTimeout(() => {
+          dragged = false;
+        }, 60);
+      }
+    };
+
+    rail.addEventListener("pointerup", stopDrag);
+    rail.addEventListener("pointerleave", stopDrag);
+    rail.addEventListener("pointercancel", stopDrag);
+
+    // Clicking a slide opens clean full-size lightbox zoom (unless user was dragging)
+    cards.forEach((card) => {
+      card.addEventListener("click", () => {
+        if (dragged) return;
+        const idx = Number(card.dataset.zoomIdx || 0);
+        if (onZoomSlide) onZoomSlide(active, idx, card);
+      });
+    });
+
+    // Ensure initial button states match actual rendered width after images settle
+    window.requestAnimationFrame(() => syncRailUi(0));
+  }
 }
 
-export function renderArticleSheet({ overlay, article, activeSlideIndex, onClose, onBook }) {
+export function renderArticleLightbox({ overlay, article, slideIndex, onClose }) {
   if (!overlay) return;
   if (!article || !Array.isArray(article.slides) || !article.slides.length) {
     overlay.classList.remove("is-open");
@@ -79,86 +279,45 @@ export function renderArticleSheet({ overlay, article, activeSlideIndex, onClose
     return;
   }
 
-  const total = article.slides.length;
-  let current = Math.max(0, Math.min(total - 1, Number(activeSlideIndex) || 0));
+  const slides = article.slides;
+  const total = slides.length;
+  let current = Math.max(0, Math.min(total - 1, Number(slideIndex) || 0));
 
   overlay.innerHTML = `
-    <div class="sheet-surface sheet-dark sheet-article" role="dialog" aria-modal="true" aria-labelledby="article-sheet-title">
-      <div class="sheet-handle" aria-hidden="true"></div>
-      <div class="sheet-header article-sheet-header">
-        <div>
-          <span class="article-sheet-kicker">Полезное · памятка мастера</span>
-          <h3 id="article-sheet-title" class="section-title article-sheet-title">
-            ${escapeHtml(article.title)}
-          </h3>
-        </div>
-        <div class="article-sheet-header-right">
-          <span class="article-slide-counter tabular" id="article-slide-counter">1 / ${total}</span>
-          <button type="button" class="sheet-close" data-close-article aria-label="Закрыть памятку">
-            ${icon("x", 20)}
-          </button>
-        </div>
+    <div class="lightbox-frame" role="dialog" aria-modal="true" aria-label="${escapeHtml(article.title)}">
+      <div class="lightbox-topbar">
+        <span class="lightbox-title">${escapeHtml(article.title)} · <span class="tabular" id="lb-counter">${current + 1} / ${total}</span></span>
+        <button type="button" class="sheet-close lightbox-close" data-close-lightbox aria-label="Закрыть просмотр">
+          ${icon("x", 20)}
+        </button>
       </div>
 
-      <div class="article-stage-wrap">
+      <div class="lightbox-body">
         <button
           type="button"
-          class="article-nav-btn article-nav-prev"
-          data-article-prev
+          class="lightbox-nav lightbox-prev"
+          data-lb-prev
           aria-label="Предыдущий слайд"
           ${current === 0 ? "disabled" : ""}
         >
-          ${icon("chevronLeft", 22)}
+          ${icon("chevronLeft", 24)}
         </button>
 
-        <div class="article-stage" id="article-stage" tabindex="0" aria-label="Слайды памятки">
-          ${article.slides
-            .map(
-              (src, idx) => `
-              <figure class="article-slide" data-slide-idx="${idx}">
-                <img
-                  class="article-slide-img"
-                  src="${escapeHtml(src)}"
-                  alt="${escapeHtml(article.title)} — слайд ${idx + 1} из ${total}"
-                  loading="${idx <= 1 ? "eager" : "lazy"}"
-                />
-              </figure>
-            `
-            )
-            .join("")}
-        </div>
+        <img
+          class="lightbox-img"
+          id="lb-img"
+          src="${escapeHtml(slides[current])}"
+          alt="${escapeHtml(article.title)} — слайд ${current + 1} из ${total}"
+        />
 
         <button
           type="button"
-          class="article-nav-btn article-nav-next"
-          data-article-next
+          class="lightbox-nav lightbox-next"
+          data-lb-next
           aria-label="Следующий слайд"
           ${current >= total - 1 ? "disabled" : ""}
         >
-          ${icon("chevronRight", 22)}
-        </button>
-      </div>
-
-      <div class="article-dots" role="tablist" aria-label="Переключение слайдов">
-        ${article.slides
-          .map(
-            (_, idx) => `
-            <button
-              type="button"
-              class="article-dot${idx === current ? " is-active" : ""}"
-              data-article-dot="${idx}"
-              aria-label="Слайд ${idx + 1}"
-              aria-selected="${idx === current ? "true" : "false"}"
-            ></button>
-          `
-          )
-          .join("")}
-      </div>
-
-      <div class="article-sheet-footer">
-        <span class="article-swipe-hint">Листайте свайпом или стрелками</span>
-        <button type="button" class="btn btn-primary article-book-btn" data-article-book>
-          Записаться на консультацию
+          ${icon("chevronRight", 24)}
         </button>
       </div>
     </div>
@@ -167,71 +326,49 @@ export function renderArticleSheet({ overlay, article, activeSlideIndex, onClose
   overlay.classList.add("is-open");
   overlay.setAttribute("aria-hidden", "false");
 
-  const stage = overlay.querySelector("#article-stage");
-  const counterEl = overlay.querySelector("#article-slide-counter");
-  const prevBtn = overlay.querySelector("[data-article-prev]");
-  const nextBtn = overlay.querySelector("[data-article-next]");
-  const dots = Array.from(overlay.querySelectorAll("[data-article-dot]"));
+  const imgEl = overlay.querySelector("#lb-img");
+  const counterEl = overlay.querySelector("#lb-counter");
+  const prevBtn = overlay.querySelector("[data-lb-prev]");
+  const nextBtn = overlay.querySelector("[data-lb-next]");
+  const closeBtn = overlay.querySelector("[data-close-lightbox]");
 
-  function syncUi(idx) {
+  function goTo(idx) {
     current = Math.max(0, Math.min(total - 1, idx));
+    if (imgEl) {
+      imgEl.src = slides[current];
+      imgEl.alt = `${article.title} — слайд ${current + 1} из ${total}`;
+    }
     if (counterEl) counterEl.textContent = `${current + 1} / ${total}`;
     if (prevBtn) prevBtn.disabled = current <= 0;
     if (nextBtn) nextBtn.disabled = current >= total - 1;
-    dots.forEach((d, i) => {
-      const active = i === current;
-      d.classList.toggle("is-active", active);
-      d.setAttribute("aria-selected", active ? "true" : "false");
-    });
-  }
-
-  function goTo(idx) {
-    const target = Math.max(0, Math.min(total - 1, idx));
-    syncUi(target);
-    if (stage) {
-      stage.scrollTo({
-        left: target * stage.clientWidth,
-        behavior: "smooth"
-      });
-    }
   }
 
   if (prevBtn) prevBtn.addEventListener("click", () => goTo(current - 1));
   if (nextBtn) nextBtn.addEventListener("click", () => goTo(current + 1));
-  dots.forEach((dot) => {
-    dot.addEventListener("click", () => goTo(Number(dot.dataset.articleDot || 0)));
-  });
-
-  if (stage) {
-    let scrollTimer = null;
-    stage.addEventListener(
-      "scroll",
-      () => {
-        window.clearTimeout(scrollTimer);
-        scrollTimer = window.setTimeout(() => {
-          const w = stage.clientWidth || 1;
-          const idx = Math.round(stage.scrollLeft / w);
-          syncUi(idx);
-        }, 45);
-      },
-      { passive: true }
-    );
-  }
-
-  // Expose step navigation for keyboard ArrowLeft / ArrowRight from main.js
-  overlay._articleStep = (delta) => goTo(current + delta);
-
-  const closeBtn = overlay.querySelector("[data-close-article]");
   if (closeBtn) {
     closeBtn.addEventListener("click", onClose);
     closeBtn.focus();
   }
 
-  const bookBtn = overlay.querySelector("[data-article-book]");
-  if (bookBtn) {
-    bookBtn.addEventListener("click", () => {
-      onClose();
-      if (onBook) onBook(bookBtn);
-    });
+  // Touch swipe inside lightbox
+  let touchStartX = 0;
+  if (imgEl) {
+    imgEl.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      },
+      { passive: true }
+    );
+    imgEl.addEventListener(
+      "touchend",
+      (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
+      },
+      { passive: true }
+    );
   }
+
+  overlay._articleStep = (delta) => goTo(current + delta);
 }

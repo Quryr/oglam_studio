@@ -3,7 +3,7 @@ import { loadContentData, loadPricesData, loadCatalogData } from "./services/cat
 import { escapeHtml } from "./utils/format.js";
 import { renderEarMap } from "./components/earMap.js";
 import { renderLookbook, renderLookbookSheet } from "./components/lookbook.js";
-import { renderArticles, renderArticleSheet } from "./components/articles.js";
+import { renderArticles, renderArticleLightbox } from "./components/articles.js";
 import { renderCatalog, renderProductSheet } from "./components/catalog.js";
 import { renderPriceList } from "./components/priceList.js";
 import { renderSetBar, renderBookingDrawer } from "./components/setDrawer.js";
@@ -60,10 +60,12 @@ const state = {
   activePresetId: null,
   activeCatalogFilter: "all",
   activePriceTab: "ears",
+  activeArticleId: "downsize",
   setItems: loadSavedSet(),
   openProduct: null,
   openLookbook: null,
   openArticle: null,
+  openArticleSlideIndex: 0,
   isDrawerOpen: false,
   comment: "",
   lastFocusedEl: null,
@@ -205,12 +207,11 @@ function renderOverlays() {
     onAddZone: toggleSetItem
   });
 
-  renderArticleSheet({
+  renderArticleLightbox({
     overlay: els.articleSheetOverlay,
     article: state.openArticle,
-    activeSlideIndex: 0,
-    onClose: closeOverlays,
-    onBook: openDrawer
+    slideIndex: state.openArticleSlideIndex,
+    onClose: closeOverlays
   });
 
   renderBookingDrawer({
@@ -312,9 +313,15 @@ function renderAll() {
     renderArticles({
       container: els.articlesRoot,
       items: state.content.articles.items,
-      onOpenArticle: (article, triggerEl) => {
+      activeArticleId: state.activeArticleId,
+      onSelectArticle: (articleId) => {
+        state.activeArticleId = articleId;
+        renderAll();
+      },
+      onZoomSlide: (article, slideIdx, triggerEl) => {
         state.lastFocusedEl = triggerEl;
         state.openArticle = article;
+        state.openArticleSlideIndex = slideIdx;
         state.openProduct = null;
         state.openLookbook = null;
         state.isDrawerOpen = false;
