@@ -38,6 +38,7 @@
           <a class="nav-link" href="#catalog">Витрина украшений</a>
           <a class="nav-link" href="#prices">Прайс</a>
           <a class="nav-link" href="#tattoo">Женские тату</a>
+          <a class="nav-link" href="#articles">Полезное</a>
           <a class="nav-link" href="#contacts">Контакты</a>
         </nav>
 
@@ -69,6 +70,7 @@
         <a class="mobile-nav-link" href="#catalog">Витрина украшений</a>
         <a class="mobile-nav-link" href="#prices">Прайс и безопасность</a>
         <a class="mobile-nav-link" href="#tattoo">Тату для девушек</a>
+        <a class="mobile-nav-link" href="#articles">Полезное: памятки</a>
         <a class="mobile-nav-link" href="#contacts">Адрес и запись</a>
       </div>
     </nav>
@@ -379,7 +381,20 @@
         </div>
       </section>
 
-      <!-- 6. Short Practical FAQ -->
+      <!-- 6. Educational Carousel Articles («Полезное») -->
+      <section class="section-dark" id="articles" aria-labelledby="articles-heading">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="articles-heading" class="section-title">Полезное перед проколом</h2>
+            <p class="section-desc" id="articles-desc">
+              Короткие памятки мастера в карточках: зачем нужен даунсайз, разбор популярных мифов, аллергия на никель и почему важна консультация. Нажмите на тему и листайте слайды.
+            </p>
+          </div>
+          <div id="articles-root"></div>
+        </div>
+      </section>
+
+      <!-- 7. Short Practical FAQ -->
       <section class="section-dark" id="faq" aria-labelledby="faq-heading">
         <div class="container">
           <div class="section-head">
@@ -499,6 +514,9 @@
 
     <!-- Lightbox Sheet Overlay for Real Studio Work -->
     <div class="overlay-backdrop" id="lookbook-sheet-overlay" aria-hidden="true"></div>
+
+    <!-- Swipeable Carousel Overlay for Educational Articles («Полезное») -->
+    <div class="overlay-backdrop" id="article-sheet-overlay" aria-hidden="true"></div>
 
     <!-- Booking Drawer Overlay -->
     <div class="overlay-backdrop" id="booking-drawer-overlay" aria-hidden="true"></div>

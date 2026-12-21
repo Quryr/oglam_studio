@@ -379,6 +379,91 @@ function renderTattooTab() {
   `;
 }
 
+function renderArticlesTab() {
+  if (!state.content.articles) {
+    state.content.articles = {
+      heading: "Полезное перед проколом",
+      description: "Короткие памятки мастера в карточках. Нажмите на тему и листайте слайды.",
+      items: []
+    };
+  }
+  const art = state.content.articles;
+  const items = Array.isArray(art.items) ? art.items : [];
+
+  const topicsHtml = items
+    .map((topic, ti) => {
+      const slides = Array.isArray(topic.slides) ? topic.slides : [];
+      const slidesGrid = slides
+        .map(
+          (src, si) => `
+          <div class="adm-slide-card">
+            <img class="adm-slide-thumb" src="${escapeHtml(getPreviewSrc(src))}" alt="" />
+            <div class="adm-slide-meta">
+              <span>Слайд ${si + 1}</span>
+            </div>
+            <div class="adm-slide-controls">
+              <button type="button" class="adm-mini-btn" data-move-slide="${ti}:${si}:-1" ${si === 0 ? "disabled" : ""} title="Сдвинуть влево">←</button>
+              <button type="button" class="adm-mini-btn" data-move-slide="${ti}:${si}:1" ${si >= slides.length - 1 ? "disabled" : ""} title="Сдвинуть вправо">→</button>
+              <label class="adm-mini-btn" title="Заменить слайд">
+                Фото
+                <input type="file" accept="image/*" data-upload-target="article-slide" data-idx="${ti}" data-slide-idx="${si}" />
+              </label>
+              <button type="button" class="adm-mini-btn is-danger" data-delete-slide="${ti}:${si}" title="Удалить слайд">×</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      return `
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <h3 class="adm-card-title">Тема #${ti + 1}: ${escapeHtml(topic.title || "Новая памятка")} (${slides.length} сл.)</h3>
+            <button type="button" class="adm-btn adm-btn-danger" data-delete-article="${ti}">Удалить тему</button>
+          </div>
+          <div class="adm-grid">
+            <div class="adm-field">
+              <label>Название темы</label>
+              <input class="adm-input" data-bind="content.articles.items.${ti}.title" value="${escapeHtml(topic.title || "")}" />
+            </div>
+            <div class="adm-field">
+              <label>Короткое описание под названием</label>
+              <textarea class="adm-textarea" data-bind="content.articles.items.${ti}.subtitle">${escapeHtml(topic.subtitle || "")}</textarea>
+            </div>
+          </div>
+          <div style="margin-top: 12px;">
+            <label class="adm-file-label">
+              + Добавить слайды с телефона (можно выбрать сразу несколько)
+              <input type="file" accept="image/*" multiple data-upload-slides-multi="${ti}" />
+            </label>
+          </div>
+          ${slides.length ? `<div class="adm-slides-grid">${slidesGrid}</div>` : `<p style="margin-top: 10px; font-size: 0.85rem; color: var(--color-ink-muted);">Пока нет слайдов — нажмите кнопку выше, чтобы выбрать картинки из галереи.</p>`}
+        </div>
+      `;
+    })
+    .join("");
+
+  return `
+    <div class="adm-card">
+      <div class="adm-card-head"><h3 class="adm-card-title">Раздел «Полезное» (статьи-карусели)</h3></div>
+      <div class="adm-grid">
+        <div class="adm-field">
+          <label>Заголовок раздела на сайте</label>
+          <input class="adm-input" data-bind="content.articles.heading" value="${escapeHtml(art.heading || "")}" />
+        </div>
+        <div class="adm-field">
+          <label>Описание раздела</label>
+          <textarea class="adm-textarea" data-bind="content.articles.description">${escapeHtml(art.description || "")}</textarea>
+        </div>
+      </div>
+    </div>
+    <div style="margin-bottom: 14px;">
+      <button type="button" class="adm-btn adm-btn-primary" id="btn-add-article">+ Добавить новую тему в «Полезное»</button>
+    </div>
+    ${topicsHtml}
+  `;
+}
+
 function setByPath(rootObj, path, val) {
   const parts = path.split(".");
   let cur = rootObj;
@@ -394,6 +479,7 @@ function render() {
   if (state.tab === "studio") els.root.innerHTML = renderStudioTab();
   else if (state.tab === "catalog") els.root.innerHTML = renderCatalogTab();
   else if (state.tab === "piercing") els.root.innerHTML = renderPiercingTab();
+  else if (state.tab === "articles") els.root.innerHTML = renderArticlesTab();
   else els.root.innerHTML = renderTattooTab();
   wireDynamicInputs();
 }
@@ -438,11 +524,38 @@ function wireDynamicInputs() {
         else if (target === "catalog") state.catalog.items[idx].image = relPath;
         else if (target === "lookbook") state.prices.lookbook[idx].image = relPath;
         else if (target === "tattoo") state.content.tattoo.works[idx].image = relPath;
+        else if (target === "article-slide") {
+          const sIdx = Number(fileInput.dataset.slideIdx || 0);
+          state.content.articles.items[idx].slides[sIdx] = relPath;
+        }
 
         markDirty("Новое фото загружено в черновик");
         render();
       } catch (err) {
         setStatus(`Не удалось обработать фото: ${err.message}`, "err");
+      }
+    });
+  });
+
+  els.root.querySelectorAll("[data-upload-slides-multi]").forEach((fileInput) => {
+    fileInput.addEventListener("change", async () => {
+      const files = Array.from(fileInput.files || []);
+      if (!files.length) return;
+      const ti = Number(fileInput.dataset.uploadSlidesMulti || 0);
+      setStatus(`Сжимаю ${files.length} слайдов для быстрой загрузки...`);
+      try {
+        const topic = state.content.articles.items[ti];
+        if (!Array.isArray(topic.slides)) topic.slides = [];
+        for (const file of files) {
+          const { base64 } = await compressImageToJpegBase64(file, 1080, 0.86);
+          const repoPath = makeUploadFilename("articles/slide");
+          state.pendingImages.set(repoPath, base64);
+          topic.slides.push(`./${repoPath}`);
+        }
+        markDirty(`Добавлено слайдов: ${files.length}`);
+        render();
+      } catch (err) {
+        setStatus(`Не удалось обработать слайды: ${err.message}`, "err");
       }
     });
   });
@@ -504,7 +617,7 @@ function wireDynamicInputs() {
   if (addTat) {
     addTat.addEventListener("click", () => {
       state.content.tattoo.works.unshift({
-        image: "./public/images/tattoo-arm-roses.jpg",
+        image: "./public/images/tattoo-shoulder-flowers.jpg",
         caption: "Новая женская татуировка"
       });
       markDirty("Добавлено фото тату");
@@ -516,6 +629,54 @@ function wireDynamicInputs() {
     btn.addEventListener("click", () => {
       state.content.tattoo.works.splice(Number(btn.dataset.deleteTattoo), 1);
       markDirty("Фото тату удалено");
+      render();
+    });
+  });
+
+  const addArt = document.getElementById("btn-add-article");
+  if (addArt) {
+    addArt.addEventListener("click", () => {
+      if (!state.content.articles) {
+        state.content.articles = { heading: "Полезное перед проколом", description: "", items: [] };
+      }
+      state.content.articles.items.unshift({
+        id: `art-${Date.now().toString(36)}`,
+        title: "Новая памятка",
+        subtitle: "Короткое описание темы для клиентов.",
+        slides: []
+      });
+      markDirty("Добавлена новая тема в «Полезное»");
+      render();
+    });
+  }
+
+  els.root.querySelectorAll("[data-delete-article]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.content.articles.items.splice(Number(btn.dataset.deleteArticle), 1);
+      markDirty("Тема удалена");
+      render();
+    });
+  });
+
+  els.root.querySelectorAll("[data-delete-slide]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const [ti, si] = btn.dataset.deleteSlide.split(":").map(Number);
+      state.content.articles.items[ti].slides.splice(si, 1);
+      markDirty("Слайд удалён");
+      render();
+    });
+  });
+
+  els.root.querySelectorAll("[data-move-slide]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const [ti, si, delta] = btn.dataset.moveSlide.split(":").map(Number);
+      const arr = state.content.articles.items[ti].slides;
+      const target = si + delta;
+      if (target < 0 || target >= arr.length) return;
+      const tmp = arr[si];
+      arr[si] = arr[target];
+      arr[target] = tmp;
+      markDirty("Порядок слайдов обновлён");
       render();
     });
   });

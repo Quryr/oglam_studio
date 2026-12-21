@@ -3,6 +3,7 @@ import { loadContentData, loadPricesData, loadCatalogData } from "./services/cat
 import { escapeHtml } from "./utils/format.js";
 import { renderEarMap } from "./components/earMap.js";
 import { renderLookbook, renderLookbookSheet } from "./components/lookbook.js";
+import { renderArticles, renderArticleSheet } from "./components/articles.js";
 import { renderCatalog, renderProductSheet } from "./components/catalog.js";
 import { renderPriceList } from "./components/priceList.js";
 import { renderSetBar, renderBookingDrawer } from "./components/setDrawer.js";
@@ -52,6 +53,7 @@ function saveSet(items) {
 }
 
 const state = {
+  content: null,
   prices: null,
   catalog: null,
   activeZoneId: "helix",
@@ -61,6 +63,7 @@ const state = {
   setItems: loadSavedSet(),
   openProduct: null,
   openLookbook: null,
+  openArticle: null,
   isDrawerOpen: false,
   comment: "",
   lastFocusedEl: null,
@@ -72,9 +75,11 @@ const els = {
   lookbookRoot: document.getElementById("lookbook-root"),
   catalogRoot: document.getElementById("catalog-root"),
   priceListRoot: document.getElementById("price-list-root"),
+  articlesRoot: document.getElementById("articles-root"),
   setBar: document.getElementById("set-bar"),
   productSheetOverlay: document.getElementById("product-sheet-overlay"),
   lookbookSheetOverlay: document.getElementById("lookbook-sheet-overlay"),
+  articleSheetOverlay: document.getElementById("article-sheet-overlay"),
   bookingDrawerOverlay: document.getElementById("booking-drawer-overlay"),
   toastPill: document.getElementById("toast-pill"),
   headerBookingBtn: document.getElementById("header-booking-btn"),
@@ -167,12 +172,14 @@ function openDrawer(triggerEl) {
   state.isDrawerOpen = true;
   state.openProduct = null;
   state.openLookbook = null;
+  state.openArticle = null;
   renderOverlays();
 }
 
 function closeOverlays() {
   state.openProduct = null;
   state.openLookbook = null;
+  state.openArticle = null;
   state.isDrawerOpen = false;
   renderOverlays();
   if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === "function") {
@@ -196,6 +203,14 @@ function renderOverlays() {
     setItems: state.setItems,
     onClose: closeOverlays,
     onAddZone: toggleSetItem
+  });
+
+  renderArticleSheet({
+    overlay: els.articleSheetOverlay,
+    article: state.openArticle,
+    activeSlideIndex: 0,
+    onClose: closeOverlays,
+    onBook: openDrawer
   });
 
   renderBookingDrawer({
@@ -290,6 +305,21 @@ function renderAll() {
         renderOverlays();
       },
       onToggleSet: toggleSetItem
+    });
+  }
+
+  if (state.content && state.content.articles && els.articlesRoot) {
+    renderArticles({
+      container: els.articlesRoot,
+      items: state.content.articles.items,
+      onOpenArticle: (article, triggerEl) => {
+        state.lastFocusedEl = triggerEl;
+        state.openArticle = article;
+        state.openProduct = null;
+        state.openLookbook = null;
+        state.isDrawerOpen = false;
+        renderOverlays();
+      }
     });
   }
 
@@ -397,7 +427,7 @@ function wireStaticControls() {
     });
   }
 
-  [els.productSheetOverlay, els.lookbookSheetOverlay, els.bookingDrawerOverlay].forEach((ov) => {
+  [els.productSheetOverlay, els.lookbookSheetOverlay, els.articleSheetOverlay, els.bookingDrawerOverlay].forEach((ov) => {
     if (!ov) return;
     ov.addEventListener("click", (e) => {
       if (e.target === ov) closeOverlays();
@@ -405,8 +435,13 @@ function wireStaticControls() {
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && (state.openProduct || state.openLookbook || state.isDrawerOpen)) {
+    if (e.key === "Escape" && (state.openProduct || state.openLookbook || state.openArticle || state.isDrawerOpen)) {
       closeOverlays();
+      return;
+    }
+    if (state.openArticle && els.articleSheetOverlay && typeof els.articleSheetOverlay._articleStep === "function") {
+      if (e.key === "ArrowRight") els.articleSheetOverlay._articleStep(1);
+      else if (e.key === "ArrowLeft") els.articleSheetOverlay._articleStep(-1);
     }
   });
 }
@@ -505,6 +540,12 @@ function applySiteContent(content, prices) {
         .join("");
     }
   }
+  if (content.articles) {
+    const aHead = document.getElementById("articles-heading");
+    const aDesc = document.getElementById("articles-desc");
+    if (aHead && content.articles.heading) aHead.textContent = content.articles.heading;
+    if (aDesc && content.articles.description) aDesc.textContent = content.articles.description;
+  }
 }
 
 async function init() {
@@ -515,6 +556,7 @@ async function init() {
       loadPricesData(),
       loadCatalogData()
     ]);
+    state.content = content;
     state.prices = prices;
     state.catalog = catalog;
     applySiteContent(content, prices);

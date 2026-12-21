@@ -79,5 +79,65 @@
         "caption": "Четырёхлистный клевер на запястье"
       }
     ]
+  },
+  "articles": {
+    "heading": "Полезное перед проколом",
+    "description": "Короткие памятки мастера в карточках: зачем нужен даунсайз, разбор популярных мифов, аллергия на никель и почему важна консультация. Нажмите на тему и листайте слайды.",
+    "items": [
+      {
+        "id": "downsize",
+        "title": "Про даунсайз",
+        "subtitle": "Зачем менять длинную основу на короткую после спада отёка и чем опасно игнорировать даунсайз.",
+        "slides": [
+          "./public/images/articles/downsize-01.jpg",
+          "./public/images/articles/downsize-02.jpg",
+          "./public/images/articles/downsize-03.jpg",
+          "./public/images/articles/downsize-04.jpg",
+          "./public/images/articles/downsize-05.jpg"
+        ]
+      },
+      {
+        "id": "myths",
+        "title": "Мифы о пирсинге",
+        "subtitle": "Пистолет, спирт и перекись, прокручивание украшения, «медсталь» и «хочу точно как на фото».",
+        "slides": [
+          "./public/images/articles/myths-01.jpg",
+          "./public/images/articles/myths-02.jpg",
+          "./public/images/articles/myths-03.jpg",
+          "./public/images/articles/myths-04.jpg",
+          "./public/images/articles/myths-05.jpg",
+          "./public/images/articles/myths-06.jpg"
+        ]
+      },
+      {
+        "id": "allergy",
+        "title": "Про аллергию на никель",
+        "subtitle": "Что скрывает медицинская сталь 316L, почему уязвим свежий прокол и зачем нужен титан ASTM F-136.",
+        "slides": [
+          "./public/images/articles/allergy-01.jpg",
+          "./public/images/articles/allergy-02.jpg",
+          "./public/images/articles/allergy-03.jpg",
+          "./public/images/articles/allergy-04.jpg",
+          "./public/images/articles/allergy-05.jpg",
+          "./public/images/articles/allergy-06.jpg",
+          "./public/images/articles/allergy-07.jpg",
+          "./public/images/articles/allergy-08.jpg"
+        ]
+      },
+      {
+        "id": "questions",
+        "title": "Про вопросы мастера",
+        "subtitle": "Зачем пирсер спрашивает про сон, наушники, спорт, окрашивание волос и прошлые проколы.",
+        "slides": [
+          "./public/images/articles/questions-01.jpg",
+          "./public/images/articles/questions-02.jpg",
+          "./public/images/articles/questions-03.jpg",
+          "./public/images/articles/questions-04.jpg",
+          "./public/images/articles/questions-05.jpg",
+          "./public/images/articles/questions-06.jpg",
+          "./public/images/articles/questions-07.jpg"
+        ]
+      }
+    ]
   }
 }

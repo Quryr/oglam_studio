@@ -79,7 +79,7 @@
       }
       @media (min-width: 640px) {
         .adm-tabs {
-          grid-template-columns: repeat(4, minmax(0, 1fr));
+          grid-template-columns: repeat(5, minmax(0, 1fr));
         }
       }
       .adm-tab {
@@ -245,6 +245,65 @@
         color: var(--color-accent);
         padding: 8px 0;
       }
+      .adm-slides-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 12px;
+      }
+      @media (min-width: 640px) {
+        .adm-slides-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+      .adm-slide-card {
+        background: var(--color-ground);
+        border: 1px solid var(--color-rule);
+        border-radius: var(--radius-sm);
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .adm-slide-thumb {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: contain;
+        background: oklch(10% 0.014 350);
+        border-radius: 6px;
+      }
+      .adm-slide-meta {
+        font-size: 0.78rem;
+        color: var(--color-ink-muted);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .adm-slide-controls {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      .adm-mini-btn {
+        min-height: 32px;
+        padding: 0 8px;
+        border-radius: 8px;
+        border: 1px solid var(--color-rule-strong);
+        background: var(--color-surface);
+        color: var(--color-ink);
+        font-size: 0.78rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .adm-mini-btn input {
+        display: none;
+      }
+      .adm-mini-btn.is-danger {
+        color: oklch(78% 0.12 20);
+        border-color: oklch(58% 0.16 20 / 0.5);
+      }
     </style>
   </head>
   <body>
@@ -291,6 +350,7 @@
         <button type="button" class="adm-tab" data-adm-tab="catalog">Украшения</button>
         <button type="button" class="adm-tab" data-adm-tab="piercing">Проколы и прайс</button>
         <button type="button" class="adm-tab" data-adm-tab="tattoo">Тату</button>
+        <button type="button" class="adm-tab" data-adm-tab="articles">Полезное</button>
       </div>
 
       <div id="adm-root">Загрузка данных сайта...</div>
