@@ -140,19 +140,24 @@ export function renderArticles({
   const nextBtn = container.querySelector("[data-rail-next]");
   const segs = Array.from(container.querySelectorAll("[data-rail-goto]"));
   const cards = Array.from(container.querySelectorAll(".articles-slide-card"));
+  const imgs = Array.from(container.querySelectorAll(".articles-slide-img"));
 
   let currentIdx = 0;
 
   function syncRailUi(idx) {
     currentIdx = Math.max(0, Math.min(total - 1, idx));
     if (counterEl) counterEl.textContent = `${currentIdx + 1} / ${total}`;
-    if (prevBtn) prevBtn.disabled = rail ? rail.scrollLeft <= 6 : currentIdx <= 0;
-    if (nextBtn) {
-      const atEnd = rail
-        ? rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8
-        : currentIdx >= total - 1;
-      nextBtn.disabled = atEnd;
-    }
+
+    const allLoaded = imgs.length > 0 && imgs.every((img) => img.complete && img.naturalWidth > 0);
+    const hasOverflow = rail ? rail.scrollWidth > rail.clientWidth + 12 : false;
+    const atStart = rail ? rail.scrollLeft <= 6 && currentIdx <= 0 : currentIdx <= 0;
+    const atEnd =
+      currentIdx >= total - 1 ||
+      (allLoaded && hasOverflow && rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8);
+
+    if (prevBtn) prevBtn.disabled = atStart;
+    if (nextBtn) nextBtn.disabled = total <= 1 ? true : atEnd;
+
     segs.forEach((seg, i) => {
       seg.classList.toggle("is-active", i === currentIdx);
     });
@@ -162,8 +167,10 @@ export function renderArticles({
     const targetIdx = Math.max(0, Math.min(total - 1, idx));
     const card = cards[targetIdx];
     if (rail && card) {
+      const maxLeft = Math.max(0, rail.scrollWidth - rail.clientWidth);
+      const desiredLeft = Math.max(0, card.offsetLeft - rail.offsetLeft);
       rail.scrollTo({
-        left: Math.max(0, card.offsetLeft - rail.offsetLeft),
+        left: Math.min(desiredLeft, maxLeft),
         behavior: "smooth"
       });
     }
@@ -172,13 +179,20 @@ export function renderArticles({
 
   function stepByArrow(dir) {
     if (!rail) return;
-    const isDesktop = window.innerWidth >= 720;
-    if (isDesktop) {
-      const stepPx = Math.max(320, Math.round(rail.clientWidth * 0.65));
-      rail.scrollBy({ left: dir * stepPx, behavior: "smooth" });
-    } else {
-      scrollToSlide(currentIdx + dir);
+    const maxLeft = Math.max(0, rail.scrollWidth - rail.clientWidth);
+    const nextIdx = Math.max(0, Math.min(total - 1, currentIdx + dir));
+    const card = cards[nextIdx];
+    if (card && maxLeft > 12) {
+      const desiredLeft = Math.min(Math.max(0, card.offsetLeft - rail.offsetLeft), maxLeft);
+      // If card is already near current scrollLeft (e.g. near end), nudge smoothly by viewport step
+      if (Math.abs(desiredLeft - rail.scrollLeft) < 16) {
+        const stepPx = Math.max(280, Math.round(rail.clientWidth * 0.55));
+        rail.scrollBy({ left: dir * stepPx, behavior: "smooth" });
+      } else {
+        rail.scrollTo({ left: desiredLeft, behavior: "smooth" });
+      }
     }
+    syncRailUi(nextIdx);
   }
 
   if (prevBtn) prevBtn.addEventListener("click", () => stepByArrow(-1));
@@ -265,8 +279,17 @@ export function renderArticles({
       });
     });
 
-    // Ensure initial button states match actual rendered width after images settle
-    window.requestAnimationFrame(() => syncRailUi(0));
+    // Re-sync button states as images finish loading and on resize
+    imgs.forEach((img) => {
+      if (!img.complete) {
+        img.addEventListener("load", () => syncRailUi(currentIdx), { once: true });
+      }
+    });
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(() => syncRailUi(currentIdx));
+      ro.observe(rail);
+    }
+    syncRailUi(0);
   }
 }
 
