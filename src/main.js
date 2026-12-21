@@ -3,7 +3,7 @@ import { loadContentData, loadPricesData, loadCatalogData } from "./services/cat
 import { escapeHtml } from "./utils/format.js";
 import { renderEarMap } from "./components/earMap.js";
 import { renderLookbook, renderLookbookSheet } from "./components/lookbook.js";
-import { renderArticles, renderArticleLightbox } from "./components/articles.js";
+import { renderArticles, renderArticleLightbox } from "./components/articles.js?v=3";
 import { renderCatalog, renderProductSheet } from "./components/catalog.js";
 import { renderPriceList } from "./components/priceList.js";
 import { renderSetBar, renderBookingDrawer } from "./components/setDrawer.js";

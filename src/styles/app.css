@@ -2184,6 +2184,10 @@ body.has-set-bar .site-footer {
   -webkit-user-drag: none;
 }
 
+.articles-slide-card.is-current {
+  border-color: var(--color-accent);
+}
+
 @media (hover: hover) {
   .articles-slide-card:hover {
     border-color: var(--color-accent);

@@ -88,7 +88,7 @@ export function renderArticles({
             (src, idx) => `
             <button
               type="button"
-              class="articles-slide-card"
+              class="articles-slide-card${idx === 0 ? " is-current" : ""}"
               data-zoom-idx="${idx}"
               aria-label="${escapeHtml(active.title)} — открыть слайд ${idx + 1} из ${total} крупнее"
             >
@@ -96,7 +96,8 @@ export function renderArticles({
                 class="articles-slide-img"
                 src="${escapeHtml(src)}"
                 alt="${escapeHtml(active.title)} — слайд ${idx + 1} из ${total}"
-                loading="${idx <= 3 ? "eager" : "lazy"}"
+                loading="eager"
+                decoding="async"
                 draggable="false"
               />
             </button>
@@ -140,93 +141,78 @@ export function renderArticles({
   const nextBtn = container.querySelector("[data-rail-next]");
   const segs = Array.from(container.querySelectorAll("[data-rail-goto]"));
   const cards = Array.from(container.querySelectorAll(".articles-slide-card"));
-  const imgs = Array.from(container.querySelectorAll(".articles-slide-img"));
 
   let currentIdx = 0;
+  let ignoreScrollUntil = 0;
 
-  function syncRailUi(idx) {
+  // Strictly deterministic state machine: buttons NEVER depend on unloaded image widths or scrollWidth!
+  function setActiveIndex(idx, shouldScroll = true) {
     currentIdx = Math.max(0, Math.min(total - 1, idx));
+
     if (counterEl) counterEl.textContent = `${currentIdx + 1} / ${total}`;
-
-    const allLoaded = imgs.length > 0 && imgs.every((img) => img.complete && img.naturalWidth > 0);
-    const hasOverflow = rail ? rail.scrollWidth > rail.clientWidth + 12 : false;
-    const atStart = rail ? rail.scrollLeft <= 6 && currentIdx <= 0 : currentIdx <= 0;
-    const atEnd =
-      currentIdx >= total - 1 ||
-      (allLoaded && hasOverflow && rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8);
-
-    if (prevBtn) prevBtn.disabled = atStart;
-    if (nextBtn) nextBtn.disabled = total <= 1 ? true : atEnd;
+    if (prevBtn) prevBtn.disabled = currentIdx <= 0;
+    if (nextBtn) nextBtn.disabled = currentIdx >= total - 1;
 
     segs.forEach((seg, i) => {
       seg.classList.toggle("is-active", i === currentIdx);
     });
-  }
+    cards.forEach((card, i) => {
+      card.classList.toggle("is-current", i === currentIdx);
+    });
 
-  function scrollToSlide(idx) {
-    const targetIdx = Math.max(0, Math.min(total - 1, idx));
-    const card = cards[targetIdx];
-    if (rail && card) {
+    if (shouldScroll && rail && cards[currentIdx]) {
+      ignoreScrollUntil = Date.now() + 450;
+      const card = cards[currentIdx];
       const maxLeft = Math.max(0, rail.scrollWidth - rail.clientWidth);
-      const desiredLeft = Math.max(0, card.offsetLeft - rail.offsetLeft);
+      const isDesktop = window.innerWidth >= 720;
+      // On desktop, center/frame the chosen slide cleanly; on mobile, snap slide to start
+      const desiredLeft = isDesktop
+        ? card.offsetLeft - rail.offsetLeft - Math.max(0, (rail.clientWidth - card.offsetWidth) * 0.22)
+        : card.offsetLeft - rail.offsetLeft;
       rail.scrollTo({
-        left: Math.min(desiredLeft, maxLeft),
+        left: Math.max(0, Math.min(maxLeft, desiredLeft)),
         behavior: "smooth"
       });
     }
-    syncRailUi(targetIdx);
   }
 
-  function stepByArrow(dir) {
-    if (!rail) return;
-    const maxLeft = Math.max(0, rail.scrollWidth - rail.clientWidth);
-    const nextIdx = Math.max(0, Math.min(total - 1, currentIdx + dir));
-    const card = cards[nextIdx];
-    if (card && maxLeft > 12) {
-      const desiredLeft = Math.min(Math.max(0, card.offsetLeft - rail.offsetLeft), maxLeft);
-      // If card is already near current scrollLeft (e.g. near end), nudge smoothly by viewport step
-      if (Math.abs(desiredLeft - rail.scrollLeft) < 16) {
-        const stepPx = Math.max(280, Math.round(rail.clientWidth * 0.55));
-        rail.scrollBy({ left: dir * stepPx, behavior: "smooth" });
-      } else {
-        rail.scrollTo({ left: desiredLeft, behavior: "smooth" });
-      }
-    }
-    syncRailUi(nextIdx);
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => setActiveIndex(currentIdx - 1, true));
   }
-
-  if (prevBtn) prevBtn.addEventListener("click", () => stepByArrow(-1));
-  if (nextBtn) nextBtn.addEventListener("click", () => stepByArrow(1));
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => setActiveIndex(currentIdx + 1, true));
+  }
 
   segs.forEach((seg) => {
     seg.addEventListener("click", () => {
-      scrollToSlide(Number(seg.dataset.railGoto || 0));
+      setActiveIndex(Number(seg.dataset.railGoto || 0), true);
     });
   });
 
-  // Sync active index on scroll
+  // Sync active index ONLY on manual touch/trackpad/drag scrolling (never fight button clicks)
   if (rail) {
-    let timer = null;
+    let scrollTimer = null;
     rail.addEventListener(
       "scroll",
       () => {
-        window.clearTimeout(timer);
-        timer = window.setTimeout(() => {
+        if (Date.now() < ignoreScrollUntil) return;
+        window.clearTimeout(scrollTimer);
+        scrollTimer = window.setTimeout(() => {
+          if (Date.now() < ignoreScrollUntil) return;
+          if (rail.scrollWidth <= rail.clientWidth + 16) return;
           const railLeft = rail.scrollLeft;
-          let bestIdx = 0;
+          let bestIdx = currentIdx;
           let bestDist = Infinity;
           cards.forEach((c, i) => {
+            if (c.offsetWidth < 40) return;
             const dist = Math.abs((c.offsetLeft - rail.offsetLeft) - railLeft);
             if (dist < bestDist) {
               bestDist = dist;
               bestIdx = i;
             }
           });
-          if (rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 10) {
-            bestIdx = total - 1;
-          }
-          syncRailUi(bestIdx);
-        }, 55);
+          setActiveIndex(bestIdx, false);
+        }, 80);
       },
       { passive: true }
     );
@@ -270,26 +256,15 @@ export function renderArticles({
     rail.addEventListener("pointerleave", stopDrag);
     rail.addEventListener("pointercancel", stopDrag);
 
-    // Clicking a slide opens clean full-size lightbox zoom (unless user was dragging)
+    // Clicking a slide selects it & opens clean full-size lightbox zoom
     cards.forEach((card) => {
       card.addEventListener("click", () => {
         if (dragged) return;
         const idx = Number(card.dataset.zoomIdx || 0);
+        setActiveIndex(idx, false);
         if (onZoomSlide) onZoomSlide(active, idx, card);
       });
     });
-
-    // Re-sync button states as images finish loading and on resize
-    imgs.forEach((img) => {
-      if (!img.complete) {
-        img.addEventListener("load", () => syncRailUi(currentIdx), { once: true });
-      }
-    });
-    if (typeof ResizeObserver !== "undefined") {
-      const ro = new ResizeObserver(() => syncRailUi(currentIdx));
-      ro.observe(rail);
-    }
-    syncRailUi(0);
   }
 }
 
