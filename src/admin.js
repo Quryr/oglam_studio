@@ -1,6 +1,7 @@
 import { escapeHtml } from "./utils/format.js";
 
 const AUTH_STORAGE_KEY = "oglam_admin_auth_v1";
+const REPO_TARGET = "Quryr/oglam_studio";
 const ROOT_PREFIX = /\/admin(\/|$)/.test(window.location.pathname) ? ".." : ".";
 
 const state = {
@@ -17,21 +18,20 @@ const els = {
   status: document.getElementById("adm-status"),
   notice: document.getElementById("adm-mode-notice"),
   tokenInput: document.getElementById("gh-token"),
-  repoInput: document.getElementById("gh-repo"),
   publishBtn: document.getElementById("btn-publish")
 };
 
 function getAuth() {
   try {
     const raw = localStorage.getItem(AUTH_STORAGE_KEY);
-    if (!raw) return { token: "", repo: "Quryr/oglam_studio" };
+    if (!raw) return { token: "", repo: REPO_TARGET };
     const parsed = JSON.parse(raw);
     return {
       token: parsed.token || "",
-      repo: parsed.repo || "Quryr/oglam_studio"
+      repo: REPO_TARGET
     };
   } catch {
-    return { token: "", repo: "Quryr/oglam_studio" };
+    return { token: "", repo: REPO_TARGET };
   }
 }
 
@@ -49,7 +49,6 @@ function markDirty(label = "Есть несохранённые правки") {
 function refreshAuthNotice() {
   const auth = getAuth();
   if (els.tokenInput) els.tokenInput.value = auth.token;
-  if (els.repoInput) els.repoInput.value = auth.repo;
   if (!els.notice) return;
   if (auth.token) {
     els.notice.innerHTML =
@@ -706,8 +705,10 @@ async function githubPutFile({ token, repo, path, contentBase64, message }) {
     body: JSON.stringify(body)
   });
   if (!putResp.ok) {
-    const errTxt = await putResp.text();
-    throw new Error(`Ошибка публикации ${path} (${putResp.status}): ${errTxt.slice(0, 120)}`);
+    if (putResp.status === 401 || putResp.status === 403) {
+      throw new Error("Неверный ключ доступа или нет прав на публикацию. Проверьте ключ в настройках выше.");
+    }
+    throw new Error(`Не удалось сохранить изменения (код ${putResp.status}). Попробуйте ещё раз через минуту.`);
   }
 }
 
@@ -795,16 +796,30 @@ async function init() {
     });
   });
 
-  document.getElementById("btn-save-auth").addEventListener("click", () => {
-    localStorage.setItem(
-      AUTH_STORAGE_KEY,
-      JSON.stringify({
-        token: els.tokenInput.value.trim(),
-        repo: els.repoInput.value.trim() || "Quryr/oglam_studio"
-      })
-    );
-    refreshAuthNotice();
-    setStatus("Личный ключ сохранён в вашем браузере", "ok");
+  document.getElementById("btn-save-auth").addEventListener("click", async () => {
+    const token = els.tokenInput.value.trim();
+    if (!token) {
+      setStatus("Вставьте личный ключ доступа в поле выше", "err");
+      return;
+    }
+    setStatus("Проверяю ключ доступа...");
+    try {
+      const checkResp = await fetch(`https://api.github.com/repos/${REPO_TARGET}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/vnd.github+json"
+        }
+      });
+      if (!checkResp.ok) {
+        setStatus("Ключ не подошёл — проверьте, что скопировали его полностью без пробелов", "err");
+        return;
+      }
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({ token }));
+      refreshAuthNotice();
+      setStatus("Личный ключ проверен и сохранён в вашем браузере", "ok");
+    } catch {
+      setStatus("Не удалось проверить ключ — проверьте интернет-соединение", "err");
+    }
   });
 
   document.getElementById("btn-clear-auth").addEventListener("click", () => {

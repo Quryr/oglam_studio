@@ -328,18 +328,14 @@
       <details class="adm-auth" id="adm-auth-box">
         <summary>Настройка личного ключа публикации (вводится 1 раз на телефоне)</summary>
         <div class="adm-card" style="margin-top: 8px;">
-          <div class="adm-grid adm-grid-2">
+          <div class="adm-grid">
             <div class="adm-field">
-              <label for="gh-token">Личный ключ доступа (хранится только в вашем телефоне)</label>
-              <input id="gh-token" class="adm-input" type="password" placeholder="Вставьте ключ доступа" autocomplete="off" />
-            </div>
-            <div class="adm-field">
-              <label for="gh-repo">Репозиторий сайта</label>
-              <input id="gh-repo" class="adm-input" type="text" value="Quryr/oglam_studio" />
+              <label for="gh-token">Личный ключ доступа (хранится только в памяти вашего телефона)</label>
+              <input id="gh-token" class="adm-input" type="password" placeholder="Вставьте личный ключ доступа" autocomplete="off" spellcheck="false" />
             </div>
           </div>
           <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" class="adm-btn adm-btn-primary" id="btn-save-auth">Сохранить ключ на телефоне</button>
+            <button type="button" class="adm-btn adm-btn-primary" id="btn-save-auth">Проверить и сохранить ключ</button>
             <button type="button" class="adm-btn" id="btn-clear-auth">Сбросить ключ</button>
           </div>
         </div>
