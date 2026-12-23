@@ -165,18 +165,18 @@
     {
       "id": "lb-1",
       "zoneId": "helix",
-      "title": "Хеликс с 5-каменным кластером",
+      "title": "Хеликс с накруткой-кластером \"5 лепестков\" ",
       "price": 2100,
-      "note": "Изогнутая дуга из пяти прозрачных маркизов повторяет линию завитка.",
-      "image": "./public/images/piercing-helix-clean.jpg"
+      "note": "Изогнутая дуга из пяти прозрачных лепестков повторяет линию завитка.",
+      "image": "./public/images/lookbook-my0fwn1t-z4xi.jpg"
     },
     {
       "id": "lb-2",
       "zoneId": "industrial",
       "title": "Классический индастриал",
       "price": 3300,
-      "note": "Два прокола верхнего хряща, объединённые одной титановой штангой по анатомии уха.",
-      "image": "./public/images/piercing-industrial-classic.jpg"
+      "note": "Два прокола хрящей, объединённые одной титановой штангой по анатомии уха.",
+      "image": "./public/images/lookbook-my0g0ld3-j0d5.jpg"
     },
     {
       "id": "lb-3",
