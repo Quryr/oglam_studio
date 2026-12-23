@@ -7,19 +7,19 @@
   "items": [
     {
       "id": "cat-cluster-cz",
-      "name": "Накрутка-кластер с фианитами",
+      "name": "Накрутка-кластер \"Горизонт\" с фианитами",
       "category": "Кластеры",
       "zones": [
         "helix",
         "conch"
       ],
       "material": "Титан ASTM F-136, фианиты CZ",
-      "specs": "Дуга 15 мм, внутренняя резьба 1.2 мм",
-      "price": 3200,
+      "specs": "Титан ASTM F-136, внутренняя резьба, толщина: 1.2 мм",
+      "price": 1800,
       "status": "in_stock",
-      "image": "./public/images/jewelry-cluster-cz.jpg",
+      "image": "./public/images/catalog-my08aouw-fkzb.jpg",
       "isRealPhoto": false,
-      "description": "Изогнутая дуга из пяти прозрачных кристаллов повторяет изгиб хряща. Можно ставить сразу на первичный прокол хеликс или конч на лабрет с внутренней резьбой."
+      "description": "Накрутка из пяти прозрачных кристаллов повторяет изгиб хряща. "
     },
     {
       "id": "cat-moissanite",
@@ -33,12 +33,12 @@
         "conch"
       ],
       "material": "Титан ASTM F-136, кристалл Moissanite",
-      "specs": "Крапановая оправа, резьба 1.2 мм",
+      "specs": "Титан ASTM F-136 Крапановая оправа, толщина 1.2 мм. Размеры камней: 2, 2.5, 3, 4, 5 мм",
       "price": 900,
       "status": "in_stock",
-      "image": "./public/images/jewelry-moissanite.jpg",
+      "image": "./public/images/catalog-my08hetx-6zjt.jpg",
       "isRealPhoto": false,
-      "description": "Чистый огранённый муассанит в аккуратной титановой оправе. Не мутнеет со временем и подходит практически для любого прокола уха и крыла носа."
+      "description": "Лаконичное украшение, которое будет сиять при любом освещении и не потеряет вид через несколько месяцев. Муассанит идеальное решение. Подходит для проколов: мочка, хеликс, трагус, флэт, форвард-хеликс, конч, нострил"
     },
     {
       "id": "cat-clicker-ring",
@@ -52,11 +52,11 @@
       ],
       "material": "Титан ASTM F-136, фианиты CZ",
       "specs": "Диаметр 10 мм, толщина 1.2 мм",
-      "price": 4300,
+      "price": 4500,
       "status": "in_stock",
-      "image": "./public/images/jewelry-clicker-ring.jpg",
+      "image": "./public/images/catalog-my08w3i1-1mbr.jpg",
       "isRealPhoto": true,
-      "description": "Живая позиция из витрины О.Глэм: титановый кликер с центральным маркизом и лучами кристаллов. Удобный щелчковый замок для дейса, зажившего конча или септума."
+      "description": "Титановое Кольцо-кликер с лучами из фианитов. Идеально подходит для проколов: дейс и септум "
     },
     {
       "id": "cat-labret-base",
@@ -70,7 +70,7 @@
         "forward-helix"
       ],
       "material": "Титан ASTM F-136",
-      "specs": "Внутренняя резьба, длина под анатомию",
+      "specs": "Внутренняя резьба, длина подбирается под анатомию",
       "price": 700,
       "status": "in_stock",
       "image": "./public/images/jewelry-labret-base.jpg",
