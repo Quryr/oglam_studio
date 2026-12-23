@@ -103,31 +103,31 @@
         "industrial"
       ],
       "material": "Титан ASTM F-136, кристаллы",
-      "specs": "Толщина 1.6 мм (14G), подбор длины",
+      "specs": "Толщина 1.6 мм (14G)",
       "price": 1500,
       "status": "in_stock",
-      "image": "./public/images/jewelry-industrial-bar.jpg",
+      "image": "./public/images/catalog-my0fi2mg-4ie1.jpg",
       "isRealPhoto": false,
-      "description": "Прямая титановая штанга с центральной дорожкой кристаллов для индастриала. Длину штанги мастер подбирает точно по вашему зачатку уха."
+      "description": "Прямая титановая штанга с центральной дорожкой из фианитов для индастриала. С золотым PVD - покрытием "
     },
     {
       "id": "cat-navel-quartz",
-      "name": "Банан в пупок «Сердце» кварц",
+      "name": "Банан в пупок «Сердце» розовый кварц",
       "category": "Пупок",
       "zones": [
         "navel"
       ],
       "material": "Титан ASTM F-136, розовый кварц, фианиты",
-      "specs": "1.6 × 10 мм, деликатная посадка",
+      "specs": "Титан ASTM F-136, размер: 1.6 × 10 мм, деликатная посадка",
       "price": 3700,
       "status": "last_one",
-      "image": "./public/images/jewelry-navel-quartz.jpg",
+      "image": "./public/images/catalog-my0fkayk-fppn.jpg",
       "isRealPhoto": false,
       "description": "Украшение для пупка из имплантационного титана с нежным розовым кварцем в обрамлении фианитов. В наличии 1 экземпляр, бронь при записи."
     },
     {
       "id": "cat-microbanana-rook",
-      "name": "Микробанан титан с опалами",
+      "name": "Микробанан из титана с опалами",
       "category": "Бананы",
       "zones": [
         "rook",
@@ -137,9 +137,9 @@
       "specs": "Толщина 1.2 мм, внутренняя резьба",
       "price": 1900,
       "status": "in_stock",
-      "image": "./public/images/jewelry-microbanana-rook.jpg",
+      "image": "./public/images/catalog-my0frt24-1kof.jpg",
       "isRealPhoto": true,
-      "description": "Изогнутый микробанан для прокола руук и брови. Гладкая посадка и перелив синтетического опала, безопасного для свежего прокола."
+      "description": "Микробанан подойдёт для прокола руук и брови. Украшен переливающимися опалами. "
     }
   ]
 }
