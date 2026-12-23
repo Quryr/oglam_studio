@@ -122,24 +122,43 @@
       "title": "Нежный минимум",
       "subtitle": "Мочка + Хеликс + базовый лабрет и муассанит",
       "focusZone": "helix",
-      "zoneIds": ["lobe", "helix"],
-      "catalogIds": ["cat-labret-base", "cat-moissanite"]
+      "zoneIds": [
+        "lobe",
+        "helix"
+      ],
+      "catalogIds": [
+        "cat-labret-base",
+        "cat-moissanite"
+      ]
     },
     {
       "id": "preset-crystal",
       "title": "Нежное мерцание",
       "subtitle": "Хеликс + Конч + кластер CZ и кольцо-кликер",
       "focusZone": "conch",
-      "zoneIds": ["helix", "conch"],
-      "catalogIds": ["cat-cluster-cz", "cat-clicker-ring"]
+      "zoneIds": [
+        "helix",
+        "conch"
+      ],
+      "catalogIds": [
+        "cat-cluster-cz",
+        "cat-clicker-ring"
+      ]
     },
     {
       "id": "preset-darkglam",
       "title": "Тёмный глэм",
       "subtitle": "Руук + Дейс + подвеска «Месяц» и микробанан",
       "focusZone": "daith",
-      "zoneIds": ["rook", "daith", "lobe"],
-      "catalogIds": ["cat-crescent-pendant", "cat-microbanana-rook"]
+      "zoneIds": [
+        "rook",
+        "daith",
+        "lobe"
+      ],
+      "catalogIds": [
+        "cat-crescent-pendant",
+        "cat-microbanana-rook"
+      ]
     }
   ],
   "lookbook": [
@@ -370,15 +389,60 @@
       "id": "service-care",
       "label": "Сервис и уход",
       "items": [
-        { "id": "srv-consult", "name": "Консультация перед проколом", "price": 0, "note": "Бесплатно: оценка анатомии и подбор украшения" },
-        { "id": "srv-checkup", "name": "Плановый осмотр", "price": 200, "note": "Контроль заживления" },
-        { "id": "srv-screw", "name": "Закрутить / раскрутить", "price": 400, "note": "Проверка фиксации" },
-        { "id": "srv-downsize", "name": "Замена украшения / даунсайз", "price": 450, "note": "Снять или надеть" },
-        { "id": "srv-clean-p", "name": "Чистка прокола", "price": 500, "note": "Деликатная обработка" },
-        { "id": "srv-clean-uz", "name": "Ультразвуковая чистка украшений", "price": 500, "note": "До 2 штук за визит" },
-        { "id": "srv-help-own", "name": "Помощь (мои проколы)", "price": 500, "note": "Подбор решения и ухода" },
-        { "id": "srv-help-other", "name": "Помощь с проблемным проколом", "price": 1100, "note": "Проколы из других мест" },
-        { "id": "srv-clean-md", "name": "Чистка микродермала", "price": 1000, "note": "Плановый уход" }
+        {
+          "id": "srv-consult",
+          "name": "Консультация перед проколом",
+          "price": 0,
+          "note": "Бесплатно: оценка анатомии и подбор украшения"
+        },
+        {
+          "id": "srv-checkup",
+          "name": "Плановый осмотр",
+          "price": 200,
+          "note": "Контроль заживления"
+        },
+        {
+          "id": "srv-screw",
+          "name": "Закрутить / раскрутить",
+          "price": 400,
+          "note": "Проверка фиксации"
+        },
+        {
+          "id": "srv-downsize",
+          "name": "Замена украшения / даунсайз",
+          "price": 450,
+          "note": "Снять или надеть"
+        },
+        {
+          "id": "srv-clean-p",
+          "name": "Чистка прокола",
+          "price": 500,
+          "note": "Деликатная обработка"
+        },
+        {
+          "id": "srv-clean-uz",
+          "name": "Ультразвуковая чистка украшений",
+          "price": 500,
+          "note": "До 2 штук за визит"
+        },
+        {
+          "id": "srv-help-own",
+          "name": "Помощь (мои проколы)",
+          "price": 500,
+          "note": "Подбор решения и ухода"
+        },
+        {
+          "id": "srv-help-other",
+          "name": "Помощь с проблемным проколом",
+          "price": 1100,
+          "note": "Проколы из других мест"
+        },
+        {
+          "id": "srv-clean-md",
+          "name": "Чистка микродермала",
+          "price": 1000,
+          "note": "Плановый уход"
+        }
       ]
     }
   ]
