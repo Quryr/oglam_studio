@@ -16,18 +16,18 @@
       {
         "key": "conch",
         "label": "Конч",
-        "src": "./public/images/piercing-conch-2.jpg",
+        "src": "./public/images/hero-slide-my087mm2-yk7b.jpg",
         "alt": "Прокол конч и хеликс с титановыми дугами из кристаллов, работа Олеси Гладких",
         "caption": "Конч и хеликс, работа студии",
-        "price": "2 100 ₽ + титан от 700 ₽"
+        "price": "2 100 ₽ + Базовое украшение из титана тан от 700 ₽"
       },
       {
         "key": "rook",
         "label": "Руук",
-        "src": "./public/images/piercing-rook-helix.jpg",
+        "src": "./public/images/hero-slide-my088c6m-d9bb.jpg",
         "alt": "Прокол руук с титановым микробананом и верхний хеликс, работа Олеси Гладких",
         "caption": "Руук и хеликс, работа студии",
-        "price": "2 100 ₽ + титан от 700 ₽"
+        "price": "2 100 ₽ + Базовое украшение из титана ан от 700 ₽"
       }
     ]
   },
