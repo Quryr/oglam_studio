@@ -79,7 +79,7 @@
     },
     {
       "id": "cat-crescent-pendant",
-      "name": "Подвеска «Месяц» из титана",
+      "name": "Подвеска «Персея» из титана",
       "category": "Подвески",
       "zones": [
         "lobe",
@@ -89,11 +89,11 @@
       ],
       "material": "Титан ASTM F-136",
       "specs": "Надевается на лабрет или кольцо 1.2 мм",
-      "price": 800,
+      "price": 1100,
       "status": "in_stock",
-      "image": "./public/images/jewelry-crescent-pendant.jpg",
+      "image": "./public/images/catalog-my0f7q5o-kt19.jpg",
       "isRealPhoto": false,
-      "description": "Фирменный силуэт полумесяца из полированного титана. Добавляет движение в уже заживший прокол мочки, руука или хеликса."
+      "description": "Силуэт звезды из полированного титана. Добавляет движение в уже заживший прокол мочки, руука или хеликса."
     },
     {
       "id": "cat-industrial-shine",
