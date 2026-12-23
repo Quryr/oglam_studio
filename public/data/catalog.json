@@ -9,7 +9,10 @@
       "id": "cat-cluster-cz",
       "name": "Накрутка-кластер с фианитами",
       "category": "Кластеры",
-      "zones": ["helix", "conch"],
+      "zones": [
+        "helix",
+        "conch"
+      ],
       "material": "Титан ASTM F-136, фианиты CZ",
       "specs": "Дуга 15 мм, внутренняя резьба 1.2 мм",
       "price": 3200,
@@ -22,7 +25,13 @@
       "id": "cat-moissanite",
       "name": "Накрутка «Муассанит»",
       "category": "Накрутки",
-      "zones": ["helix", "tragus", "lobe", "forward-helix", "conch"],
+      "zones": [
+        "helix",
+        "tragus",
+        "lobe",
+        "forward-helix",
+        "conch"
+      ],
       "material": "Титан ASTM F-136, кристалл Moissanite",
       "specs": "Крапановая оправа, резьба 1.2 мм",
       "price": 900,
@@ -35,7 +44,12 @@
       "id": "cat-clicker-ring",
       "name": "Кольцо-кликер с фианитами",
       "category": "Кольца",
-      "zones": ["daith", "conch", "helix", "lobe"],
+      "zones": [
+        "daith",
+        "conch",
+        "helix",
+        "lobe"
+      ],
       "material": "Титан ASTM F-136, фианиты CZ",
       "specs": "Диаметр 10 мм, толщина 1.2 мм",
       "price": 4300,
@@ -48,7 +62,13 @@
       "id": "cat-labret-base",
       "name": "Лабрет из титана (основа)",
       "category": "Основы",
-      "zones": ["helix", "tragus", "conch", "lobe", "forward-helix"],
+      "zones": [
+        "helix",
+        "tragus",
+        "conch",
+        "lobe",
+        "forward-helix"
+      ],
       "material": "Титан ASTM F-136",
       "specs": "Внутренняя резьба, длина под анатомию",
       "price": 700,
@@ -61,7 +81,12 @@
       "id": "cat-crescent-pendant",
       "name": "Подвеска «Месяц» из титана",
       "category": "Подвески",
-      "zones": ["lobe", "helix", "rook", "conch"],
+      "zones": [
+        "lobe",
+        "helix",
+        "rook",
+        "conch"
+      ],
       "material": "Титан ASTM F-136",
       "specs": "Надевается на лабрет или кольцо 1.2 мм",
       "price": 800,
@@ -74,7 +99,9 @@
       "id": "cat-industrial-shine",
       "name": "Индастриал-штанга «Блеск»",
       "category": "Штанги",
-      "zones": ["industrial"],
+      "zones": [
+        "industrial"
+      ],
       "material": "Титан ASTM F-136, кристаллы",
       "specs": "Толщина 1.6 мм (14G), подбор длины",
       "price": 1500,
@@ -87,7 +114,9 @@
       "id": "cat-navel-quartz",
       "name": "Банан в пупок «Сердце» кварц",
       "category": "Пупок",
-      "zones": ["navel"],
+      "zones": [
+        "navel"
+      ],
       "material": "Титан ASTM F-136, розовый кварц, фианиты",
       "specs": "1.6 × 10 мм, деликатная посадка",
       "price": 3700,
@@ -100,7 +129,10 @@
       "id": "cat-microbanana-rook",
       "name": "Микробанан титан с опалами",
       "category": "Бананы",
-      "zones": ["rook", "daith"],
+      "zones": [
+        "rook",
+        "daith"
+      ],
       "material": "Титан ASTM F-136, синтетический опал",
       "specs": "Толщина 1.2 мм, внутренняя резьба",
       "price": 1900,
