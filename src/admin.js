@@ -312,8 +312,55 @@ function renderPiercingTab() {
     )
     .join("");
 
+  const earZonesHtml = (state.prices.earZones || [])
+    .map(
+      (z, zi) => `
+      <div class="adm-card">
+        <div class="adm-card-head">
+          <h3 class="adm-card-title">Карта уха · ${escapeHtml(z.name || z.shortName || `Зона #${zi + 1}`)}</h3>
+        </div>
+        <div class="adm-photo-row" style="margin-bottom: 12px;">
+          <img class="adm-thumb" src="${escapeHtml(getPreviewSrc(z.photo))}" alt="" />
+          <label class="adm-file-label">
+            Заменить фото прокола с телефона
+            <input type="file" accept="image/*" data-upload-target="ear-zone" data-idx="${zi}" />
+          </label>
+        </div>
+        <div class="adm-grid adm-grid-2">
+          <div class="adm-field">
+            <label>Название прокола в карточке</label>
+            <input class="adm-input" data-bind="prices.earZones.${zi}.name" value="${escapeHtml(z.name || "")}" />
+          </div>
+          <div class="adm-field">
+            <label>Цена работы (₽)</label>
+            <input class="adm-input" type="number" data-bind-num="prices.earZones.${zi}.price" value="${escapeHtml(z.price)}" />
+          </div>
+        </div>
+        <div class="adm-grid" style="margin-top: 10px;">
+          <div class="adm-field">
+            <label>Анатомия и особенности</label>
+            <textarea class="adm-textarea" data-bind="prices.earZones.${zi}.anatomy">${escapeHtml(z.anatomy || "")}</textarea>
+          </div>
+          <div class="adm-field">
+            <label>Подходящие украшения</label>
+            <textarea class="adm-textarea" data-bind="prices.earZones.${zi}.jewelryHint">${escapeHtml(z.jewelryHint || "")}</textarea>
+          </div>
+          <div class="adm-field">
+            <label>Посадка и заживление</label>
+            <textarea class="adm-textarea" data-bind="prices.earZones.${zi}.healing">${escapeHtml(z.healing || "")}</textarea>
+          </div>
+        </div>
+      </div>
+    `
+    )
+    .join("");
+
   return `
-    <div style="margin-bottom: 14px;">
+    <div class="adm-notice" style="margin-bottom: 14px;">
+      <strong>Карта проколов уха (8 зон):</strong> ниже можно заменить фото, цену и описание для каждой кнопки под ухом (Хеликс, Индастриал, Форвард, Руук, Дейс, Трагус, Конч, Мочка).
+    </div>
+    ${earZonesHtml}
+    <div style="margin: 18px 0 14px;">
       <button type="button" class="adm-btn adm-btn-primary" id="btn-add-lookbook">+ Добавить фото работы с проколом</button>
     </div>
     ${lookbookHtml}
@@ -521,6 +568,7 @@ function wireDynamicInputs() {
         if (target === "master") state.content.master.photo = relPath;
         else if (target === "hero-slide") state.content.hero.slides[idx].src = relPath;
         else if (target === "catalog") state.catalog.items[idx].image = relPath;
+        else if (target === "ear-zone") state.prices.earZones[idx].photo = relPath;
         else if (target === "lookbook") state.prices.lookbook[idx].image = relPath;
         else if (target === "tattoo") state.content.tattoo.works[idx].image = relPath;
         else if (target === "article-slide") {
